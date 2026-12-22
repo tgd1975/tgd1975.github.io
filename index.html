@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tgd1975 – Projektseiten</title>
+<meta name="description" content="Die Seiten meiner Projekte auf GitHub: Platinen, Musik, Schule und Werkzeuge">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="eule.svg" type="image/svg+xml">
+<style>
+  :root {
+    --grund: #ffffff;
+    --karte: #f6f6f4;
+    --rand: #dcdcd6;
+    --text: #1d1d1b;
+    --leise: #5c5c57;
+    --link: #b80000;
+    --schild: #ecece6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --grund: #16171a;
+      --karte: #1f2024;
+      --rand: #34363c;
+      --text: #ecece8;
+      --leise: #a6a7ab;
+      --link: #ff7a70;
+      --schild: #2c2e33;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--grund);
+    color: var(--text);
+    font: 1.0625rem/1.55 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  }
+  .seite {
+    max-width: 60rem;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 3rem;
+  }
+  .leiste {
+    display: block;
+    width: 100%;
+    height: 7.5rem;
+  }
+  @media (max-width: 30rem) {
+    .leiste { height: 5rem; }
+  }
+  h1 {
+    margin: 1.5rem 0 0.25rem;
+    font-size: 2.25rem;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+  .unterzeile {
+    margin: 0 0 2rem;
+    color: var(--leise);
+  }
+  .projekte {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .projekt {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 1.1rem 1.2rem 1rem;
+    background: var(--karte);
+    border: 1px solid var(--rand);
+    border-radius: 0.6rem;
+    transition: border-color 0.15s;
+  }
+  .projekt:hover, .projekt:focus-within { border-color: var(--link); }
+  .projekt h2 {
+    margin: 0 0 0.4rem;
+    font-size: 1.2rem;
+    line-height: 1.3;
+  }
+  .projekt h2 a {
+    color: var(--text);
+    text-decoration: none;
+  }
+  /* Die ganze Karte führt zur Seite, der Link zum Quelltext bleibt eigenständig */
+  .projekt h2 a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+  .projekt h2 a:focus-visible { outline: none; }
+  .projekt:focus-within { outline: 2px solid var(--link); outline-offset: 2px; }
+  .projekt p {
+    margin: 0 0 0.9rem;
+    color: var(--leise);
+    font-size: 0.97rem;
+  }
+  .fuss {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-top: auto;
+    font-size: 0.85rem;
+  }
+  .sprache {
+    padding: 0.05rem 0.45rem;
+    border-radius: 0.3rem;
+    background: var(--schild);
+    color: var(--leise);
+  }
+  .quelle {
+    position: relative;
+    z-index: 1;
+    margin-left: auto;
+    color: var(--link);
+  }
+  footer {
+    margin-top: 2.5rem;
+    color: var(--leise);
+    font-size: 0.9rem;
+  }
+  footer a { color: var(--link); }
+</style>
+</head>
+<body>
+<div class="seite">
+  <header>
+    <img class="leiste" src="eule-leiste.svg" alt="Eule">
+    <h1>tgd1975</h1>
+    <p class="unterzeile">Die Seiten meiner Projekte – Platinen, Musik, Schule und Werkzeuge.</p>
+  </header>
+
+  <main>
+    <ul class="projekte">
+      <li class="projekt">
+        <h2><a href="https://tgd1975.github.io/pytree-adventskalender/">pytree</a></h2>
+        <p>Ein Baum aus Leiterplatten mit dreißig Lichtern, einem Stern und einer Stimme – dazu Adventskalender, die
+          Python beibringen.</p>
+        <div class="fuss"><span class="sprache">Deutsch</span>
+          <a class="quelle" href="https://github.com/tgd1975/pytree-adventskalender">Quelltext</a></div>
+      </li>
+      <li class="projekt">
+        <h2><a href="https://tgd1975.github.io/vanillekipferl-combo/docs/">Die Vanillekipferl-Combo</a></h2>
+        <p>Noten und Übungs-Trainer der Familien-Weihnachtsband.</p>
+        <div class="fuss"><span class="sprache">Deutsch</span>
+          <a class="quelle" href="https://github.com/tgd1975/vanillekipferl-combo">Quelltext</a></div>
+      </li>
+      <li class="projekt">
+        <h2><a href="https://tgd1975.github.io/stundenplan-widget/">stundenplan-widget</a></h2>
+        <p>Widgets für Windows, Mac, Android, iPhone und Linux mit Stundenplan, Hausübungen, Tests und Mitteilungen
+          aus WebUntis.</p>
+        <div class="fuss"><span class="sprache">Deutsch</span>
+          <a class="quelle" href="https://github.com/tgd1975/stundenplan-widget">Quelltext</a></div>
+      </li>
+      <li class="projekt">
+        <h2><a href="https://tgd1975.github.io/tinyjukebox/">Tiny Jukebox</a></h2>
+        <p>Musikbox für Kinder: Anhänger mit RFID-Chip auflegen, und das Album spielt dort weiter, wo es zuletzt
+          aufgehört hat.</p>
+        <div class="fuss"><span class="sprache">Englisch</span>
+          <a class="quelle" href="https://github.com/tgd1975/tinyjukebox">Quelltext</a></div>
+      </li>
+      <li class="projekt">
+        <h2><a href="https://tgd1975.github.io/AwesomeStudioPedal/">AwesomeStudioPedal</a></h2>
+        <p>Programmierbarer Bluetooth-Fußschalter mit ESP32 für DAW, Notenleser und Studio – schickt Tastendrücke
+          und Medienbefehle an jedes Gerät, ganz ohne Treiber.</p>
+        <div class="fuss"><span class="sprache">Englisch</span>
+          <a class="quelle" href="https://github.com/tgd1975/AwesomeStudioPedal">Quelltext</a></div>
+      </li>
+      <li class="projekt">
+        <h2><a href="https://tgd1975.github.io/edakit/">edakit</a></h2>
+        <p>Schaltungsentwurf als Code für Claude Code: die Schaltung als Text, Regelprüfung, Simulation, Platine in
+          EasyEDA Pro oder KiCad – bis in den Warenkorb bei JLCPCB.</p>
+        <div class="fuss"><span class="sprache">Englisch</span>
+          <a class="quelle" href="https://github.com/tgd1975/edakit">Quelltext</a></div>
+      </li>
+    </ul>
+  </main>
+
+  <footer>
+    Alle Projekte auf GitHub: <a href="https://github.com/tgd1975">github.com/tgd1975</a>
+  </footer>
+</div>
+</body>
+</html>
