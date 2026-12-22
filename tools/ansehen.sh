@@ -2,7 +2,7 @@
 # Bildschirmfotos der Übersicht mit Chrome ohne Fenster:
 #   breit.png           1280 × 900
 #   breit-dunkel.png    1280 × 900, System auf dunkel – muss trotzdem weiß sein
-#   breit-150.png       1280 × 900 bei 150 % Skalierung – unter dem Band darf kein weißer Strich sein
+#   breit-150.png       1280 × 900 bei 150 % Skalierung – unter der schwarzen Linie des Bands ein kleiner weißer Balken
 #   handy.png           390 × 1700 bei 3-facher Pixeldichte
 #
 # Aufruf:  tools/ansehen.sh <Ordner für die Bilder> [URL]

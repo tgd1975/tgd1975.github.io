@@ -52,7 +52,8 @@ Die Bilder ansehen (Read):
 
 - `breit.png`: Kärtchen vollständig, Raster gleichmäßig, die Eule unten rechts.
 - `breit-dunkel.png`: auch bei dunkel eingestelltem System weißer Grund.
-- `breit-150.png`: unter dem roten Band kein weißer Strich, das Band reicht bis an den unteren Rand.
+- `breit-150.png`: das rote Band endet unten mit seiner schwarzen Linie, darunter ein kleiner weißer Balken bis
+  zum Fensterrand, über die ganze Breite gleich.
 - `handy.png`: Kärtchen untereinander, nichts abgeschnitten.
 
 ## 5. Veröffentlichen

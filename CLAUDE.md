@@ -11,7 +11,8 @@ einzige statische Seite (`index.html`) ohne Build-Schritt. Was auf `main` liegt,
   prüfen, wird hier geprüft, dass ein dunkel eingestelltes System trotzdem die weiße Seite zeigt.
 - **Unten die Eule**, das Logo des Besitzers. Sie ist unverändert übernommen aus
   `~/Projekte/pytree/basis/gestaltung/logo/strix-leiste.svg` und steht rechts, bündig mit der Spalte. Ihr rotes Band
-  läuft links, rechts und unten über den Fensterrand, darunter ist kein weißer Strich. Form, Augen und Farben
+  läuft links und rechts über den Fensterrand und endet unten mit seiner schwarzen Linie. Darunter hat die Eule
+  immer einen kleinen weißen Balken (ein Zwölftel der Leistenhöhe). Form, Augen und Farben
   (`#f00`, `#000`, `#fff`) bleiben, wie sie sind. `eule.svg` ist das Symbol im Browser-Tab.
 - Jedes Projekt bekommt ein Kärtchen: Name, ein Satz, die Sprache der Seite, Link zum Quelltext.
 

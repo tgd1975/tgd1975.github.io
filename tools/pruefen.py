@@ -39,8 +39,10 @@ PFLICHT = {
     '<meta name="color-scheme" content="light">': "immer weißer Grund (kein dunkles Schema)",
     '<footer class="unten">': "die Eule steht unten",
     'preserveAspectRatio="xMaxYMax meet"': "die Eule sitzt rechts und unten bündig",
-    'd="M-5000,200L-5000,77.50L': "das Band läuft links und unten über den Fensterrand",
-    'L5000,77.50L5000,200Z"': "das Band läuft rechts und unten über den Fensterrand",
+    'd="M-5000,143.50L-5000,77.50L': "das Band läuft links über den Fensterrand und endet unten mit seiner Linie",
+    'L5000,77.50L5000,143.50Z"': "das Band läuft rechts über den Fensterrand und endet unten mit seiner Linie",
+    "padding-bottom: calc(var(--leiste) / 12); /* weißer Balken unter der Eule */":
+        "unter dem Band hat die Eule immer einen kleinen weißen Balken",
     '<circle cx="103.5" cy="77.38" r="48.65"/>': "die Augen der Eule sind unverändert",
     '<circle cx="213.5" cy="77.38" r="48.65"/>': "die Augen der Eule sind unverändert",
 }
