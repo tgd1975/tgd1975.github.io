@@ -22,6 +22,7 @@
     display: flex;
     flex-direction: column;
     min-height: 100vh;
+    min-height: 100dvh;
     margin: 0;
     background: var(--grund);
     color: var(--text);
@@ -34,7 +35,7 @@
     margin: 0 auto;
     padding: 2rem 1.25rem 2.5rem;
   }
-  /* Unten die Eule: bündig mit der Spalte, ihr Band läuft über die ganze Fensterbreite */
+  /* Unten die Eule: bündig mit der Spalte, ihr Band läuft links, rechts und unten über den Fensterrand hinaus */
   .unten {
     overflow: hidden;
   }
@@ -190,10 +191,10 @@
 
 <footer class="unten">
   <div class="spalte">
-    <svg class="leiste" xmlns="http://www.w3.org/2000/svg" viewBox="0 -2 369 147" preserveAspectRatio="xMaxYMid meet" role="img" aria-label="Eule">
+    <svg class="leiste" xmlns="http://www.w3.org/2000/svg" viewBox="0 -2 369 147" preserveAspectRatio="xMaxYMax meet" role="img" aria-label="Eule">
       <title>Eule</title>
       <g stroke="#000" stroke-width="2.05" stroke-miterlimit="10">
-        <path fill="#f00" d="M-5000,143.50L-5000,77.50L29.58,77.50C35.77,66.98 39.83,61.30 47.28,51.74C29.28,33.79 22.36,23.95 11.62,0.85C19.22,5.44 29.80,12.38 37.74,15.70C54.86,22.87 74.09,23.15 91.50,16.81C98.66,14.21 104.99,10.81 112.73,8.29C127.13,3.58 143.37,0.96 158.50,0.96C173.63,0.96 189.87,3.58 204.27,8.29C212.01,10.81 218.34,14.21 225.50,16.81C242.91,23.15 262.14,22.87 279.26,15.70C287.20,12.38 297.78,5.44 305.38,0.85C294.64,23.95 287.72,33.79 269.72,51.74C277.17,61.30 281.23,66.98 287.42,77.50L5000,77.50L5000,143.50Z"/>
+        <path fill="#f00" d="M-5000,200L-5000,77.50L29.58,77.50C35.77,66.98 39.83,61.30 47.28,51.74C29.28,33.79 22.36,23.95 11.62,0.85C19.22,5.44 29.80,12.38 37.74,15.70C54.86,22.87 74.09,23.15 91.50,16.81C98.66,14.21 104.99,10.81 112.73,8.29C127.13,3.58 143.37,0.96 158.50,0.96C173.63,0.96 189.87,3.58 204.27,8.29C212.01,10.81 218.34,14.21 225.50,16.81C242.91,23.15 262.14,22.87 279.26,15.70C287.20,12.38 297.78,5.44 305.38,0.85C294.64,23.95 287.72,33.79 269.72,51.74C277.17,61.30 281.23,66.98 287.42,77.50L5000,77.50L5000,200Z"/>
         <g fill="#fff"><circle cx="103.5" cy="77.38" r="48.65"/><circle cx="103.5" cy="77.38" r="43.78"/><circle cx="213.5" cy="77.38" r="48.65"/><circle cx="213.5" cy="77.38" r="43.78"/></g>
       </g>
     </svg>
