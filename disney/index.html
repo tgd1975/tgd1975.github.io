@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Disney-Zeichentrickfilme, chronologisch</title>
-<meta name="description" content="Alle 65 Langfilme der Walt Disney Animation Studios von 1937 bis 2026 mit Kurzfassung und Trailer">
+<title>Trickfilme von Disney und Pixar, chronologisch</title>
+<meta name="description" content="Alle 96 Langfilme von Disney und Pixar von 1937 bis 2026 mit Kurzfassung, Altersempfehlung und Trailer">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="../eule.svg" type="image/svg+xml">
 <style>
@@ -48,9 +48,13 @@
     border-bottom: 1px solid var(--rand);
   }
   #suche { flex: 1 1 14rem; min-width: 0; padding: 0.45rem 0.7rem; font: inherit; font-size: 1rem; color: inherit; background: var(--grund); border: 1px solid var(--rand); border-radius: 0.4rem; }
-  .technik { display: flex; gap: 0.35rem; }
-  .technik button { padding: 0.45rem 0.7rem; font: inherit; font-size: 0.9rem; color: var(--text); background: var(--schild); border: 0; border-radius: 0.4rem; cursor: pointer; }
+  .technik, .studios { display: flex; gap: 0.35rem; }
+  .technik button, .studios button { padding: 0.45rem 0.7rem; font: inherit; font-size: 0.9rem; color: var(--text); background: var(--schild); border: 0; border-radius: 0.4rem; cursor: pointer; }
   .technik button[aria-pressed="true"] { color: #fff; background: var(--text); }
+  .studios button { background: var(--grund); box-shadow: inset 0 0 0 1px var(--rand); color: var(--leise); }
+  .studios button::before { content: ""; display: inline-block; width: 0.7em; height: 0.7em; margin-right: 0.45em; border-radius: 50%; box-shadow: inset 0 0 0 2px currentColor; }
+  .studios button[aria-pressed="true"] { color: #fff; background: var(--link); box-shadow: none; }
+  .studios button[aria-pressed="true"]::before { background: currentColor; }
   .jahrzehnte { display: flex; flex: 1 1 100%; gap: 0.9rem; overflow-x: auto; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
   #treffer { margin-left: auto; color: var(--leise); white-space: nowrap; }
 
@@ -69,6 +73,7 @@
   .meta { margin: 0; color: var(--leise); font-size: 0.9rem; font-variant-numeric: tabular-nums; }
   .meta b { color: var(--text); }
   .kurz { margin: 0 0 0.6rem; padding: 0; list-style: none; font-size: 0.97rem; }
+  .dazu { margin: 0 0 0.7rem; font-size: 0.97rem; }
   .links { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; align-items: center; margin: 0; font-size: 0.85rem; }
   .knopf { padding: 0.4rem 0.8rem; color: #fff; background: var(--link); border-radius: 0.4rem; font-weight: 600; text-decoration: none; }
   .knopf:hover { background: var(--text); }
@@ -91,12 +96,16 @@
 <div class="seite">
   <p class="zurueck"><a href="../">Alle Projekte</a></p>
   <header>
-    <h1>Disney-Zeichentrickfilme, chronologisch</h1>
-    <p class="unterzeile">Alle 65 Langfilme der Walt Disney Animation Studios von 1937 bis 2026, jeweils mit drei Zeilen Inhalt und Trailer. Ein Klick auf das Bild startet den Trailer, der rote Knopf führt zum ganzen Film auf Disney+.</p>
+    <h1>Trickfilme von Disney und Pixar, chronologisch</h1>
+    <p class="unterzeile">Alle 65 Langfilme der Walt Disney Animation Studios und alle 31 von Pixar, von 1937 bis 2026, mit Inhalt, aufregendstem Moment, Altersempfehlung und Trailer. Der aufregendste Moment verrät öfter das Ende. Ein Klick auf das Bild startet den Trailer, der rote Knopf führt zum ganzen Film auf Disney+.</p>
   </header>
 
   <div class="leiste-oben">
     <input id="suche" type="search" placeholder="Titel oder Jahr suchen" aria-label="Titel oder Jahr suchen" autocomplete="off">
+    <div class="studios" role="group" aria-label="Studios ein- und ausblenden">
+      <button type="button" data-s="disney" aria-pressed="true">Disney</button>
+      <button type="button" data-s="pixar" aria-pressed="true">Pixar</button>
+    </div>
     <div class="technik" role="group" aria-label="Nach Technik filtern">
       <button type="button" data-t="" aria-pressed="true">Alle</button>
       <button type="button" data-t="z" aria-pressed="false">Gezeichnet</button>
@@ -106,10 +115,11 @@
   </div>
 
   <main id="liste"><noscript><p>Die Filmliste braucht JavaScript.</p></noscript></main>
-  <p id="leer" hidden>Kein Film passt dazu. Suchbegriff kürzen oder auf „Alle“ stellen.</p>
+  <p id="leer" hidden>Kein Film passt dazu. Suchbegriff kürzen, auf „Alle“ stellen oder Disney und Pixar einschalten.</p>
 
   <div class="hinweise">
-    <p>Gezählt sind die Langfilme des Studios in seiner eigenen Reihenfolge, ohne Pixar, andere Disney-Trickstudios, Fortsetzungen fürs Heimkino und Realfilme mit Trickanteil. Das Jahr ist das der Uraufführung.</p>
+    <p>Gezählt sind die Langfilme der beiden Studios in ihrer eigenen Reihenfolge, ohne andere Disney-Trickstudios, Fortsetzungen fürs Heimkino und Realfilme mit Trickanteil. Das Jahr ist das der Uraufführung.</p>
+    <p>Die Altersempfehlung ist keine Altersfreigabe. Sie stammt von der österreichischen Jugendmedienkommission (JMK), die Filme seit 2000 beurteilt. Hat sie keine abgegeben, steht dort die des Elternratgebers FLIMMO, bei „Dumbo“ jene der Kinderfilmwelt, beide aus Deutschland. Die Stufen der JMK sind annehmbar, empfehlenswert und sehr empfehlenswert.</p>
     <p>Für die Filme auf Disney+ braucht es ein eigenes Abo.</p>
     <p>Bilder und Trailer kommen direkt von YouTube und gehören den jeweiligen Rechteinhabern. Schon die Vorschaubilder werden von Google-Servern geladen, der Player erst nach dem Klick. Bei älteren Filmen stammt der Trailer meist aus einer späteren Kino-, DVD- oder Fernsehauswertung. Private Seite ohne Verbindung zu Disney.</p>
   </div>
@@ -128,6 +138,7 @@
 </footer>
 
 <script>
+// Nummern 1–65 sind Walt Disney Animation Studios, p1–p31 Pixar.
 // [Nummer, Jahr, deutscher Titel, Originaltitel, Technik (z = gezeichnet, c = Computer), drei Zeilen Inhalt]
 const FILME = [
 [1,1937,"Schneewittchen und die sieben Zwerge","Snow White and the Seven Dwarfs","z",["Die eitle Königin will ihre Stieftochter Schneewittchen töten lassen.","Das Mädchen flieht in den Wald und findet Zuflucht bei sieben Zwergen.","Ein vergifteter Apfel und ein Kuss entscheiden über ihr Schicksal."]],
@@ -163,37 +174,68 @@ const FILME = [
 [31,1992,"Aladdin","Aladdin","z",["Der Straßenjunge Aladdin findet eine Wunderlampe samt Dschinni.","Als Prinz verkleidet wirbt er um Prinzessin Jasmin.","Der Großwesir Dschafar will die Lampe für sich."]],
 [32,1994,"Der König der Löwen","The Lion King","z",["Der Löwenprinz Simba soll einmal seinem Vater Mufasa nachfolgen.","Sein Onkel Scar tötet den König und treibt Simba ins Exil.","Jahre später kehrt Simba zurück und fordert sein Erbe."]],
 [33,1995,"Pocahontas","Pocahontas","z",["1607 landen englische Siedler an der Küste Virginias.","Die Häuptlingstochter Pocahontas begegnet dem Kapitän John Smith.","Beide versuchen, einen Krieg zwischen ihren Völkern zu verhindern."]],
+["p1",1995,"Toy Story","Toy Story","c",["Spielzeug wird lebendig, sobald kein Mensch hinsieht.","Cowboy Woody fürchtet um seinen Platz, als Astronaut Buzz Lightyear einzieht.","Durch ihren Streit gehen beide verloren und müssen gemeinsam zu Andy zurück."]],
 [34,1996,"Der Glöckner von Notre Dame","The Hunchback of Notre Dame","z",["Quasimodo lebt versteckt im Glockenturm von Notre-Dame.","Beim Narrenfest lernt er die Tänzerin Esmeralda kennen.","Richter Frollo macht Jagd auf sie und lässt Paris brennen."]],
 [35,1997,"Hercules","Hercules","z",["Hades lässt den Göttersohn Hercules entführen und sterblich machen.","Um auf den Olymp zurückzukehren, muss er ein wahrer Held werden.","Der Satyr Phil trainiert ihn, Meg bringt ihn durcheinander."]],
 [36,1998,"Mulan","Mulan","z",["Mulan zieht als Mann verkleidet anstelle ihres gebrechlichen Vaters in den Krieg.","Der kleine Drache Mushu soll auf sie aufpassen.","Im Kampf gegen die Hunnen rettet sie den Kaiser von China."]],
+["p2",1998,"Das große Krabbeln","A Bug’s Life","c",["Der Ameisenerfinder Flik verschüttet den Tribut für die Grashüpfer.","Er zieht los, um Krieger für die Kolonie anzuwerben.","Versehentlich bringt er eine Truppe arbeitsloser Zirkuskäfer mit."]],
 [37,1999,"Tarzan","Tarzan","z",["Nach dem Tod seiner Eltern wächst Tarzan unter Gorillas auf.","Eine Expedition bringt Jane und damit die ersten Menschen in sein Leben.","Er muss wählen, wohin er gehört, und seine Familie vor Jägern schützen."]],
+["p3",1999,"Toy Story 2","Toy Story 2","c",["Ein Spielzeughändler stiehlt Woody, der ein wertvolles Sammlerstück ist.","Dort lernt er Cowgirl Jessie und sein altes Fernsehleben kennen.","Buzz und die anderen brechen zu seiner Rettung auf."]],
 [38,1999,"Fantasia 2000","Fantasia 2000","z",["Sieben neue Musikepisoden und noch einmal der Zauberlehrling.","Buckelwale fliegen zu Respighi, New York erwacht zu Gershwin.","Donald hilft als Assistent Noahs auf der Arche."]],
 [39,2000,"Dinosaurier","Dinosaur","c",["Der Iguanodon Aladar wächst bei Lemuren auf einer Insel auf.","Ein Meteoriteneinschlag zerstört ihre Heimat.","Mit einer Dinosaurierherde suchen sie den Weg zu den Nistgründen."]],
 [40,2000,"Ein Königreich für ein Lama","The Emperor’s New Groove","z",["Der selbstverliebte Inka-Herrscher Kuzco wird in ein Lama verwandelt.","Dahinter steckt seine entlassene Beraterin Yzma.","Ausgerechnet der Bauer Pacha, dessen Dorf er abreißen wollte, hilft ihm."]],
 [41,2001,"Atlantis – Das Geheimnis der verlorenen Stadt","Atlantis: The Lost Empire","z",["1914 bricht der Sprachforscher Milo Thatch mit einem U-Boot auf.","Die Expedition findet das versunkene Atlantis und Prinzessin Kida.","Ein Teil der Mannschaft will die Energiequelle der Stadt rauben."]],
+["p4",2001,"Die Monster AG","Monsters, Inc.","c",["Monstropolis gewinnt seinen Strom aus den Schreien von Kindern.","Durch eine Schranktür gerät das kleine Mädchen Boo in die Monsterwelt.","Sulley und Mike wollen es heimlich zurückbringen."]],
 [42,2002,"Lilo & Stitch","Lilo & Stitch","z",["Ein außerirdisches Genexperiment stürzt auf Hawaii ab.","Die kleine Lilo hält es für einen Hund und nennt es Stitch.","Bei ihr und ihrer Schwester Nani lernt es, was Familie heißt."]],
 [43,2002,"Der Schatzplanet","Treasure Planet","z",["„Die Schatzinsel“ als Weltraumabenteuer.","Jim Hawkins heuert mit einer Schatzkarte auf einem Sternensegler an.","Der Schiffskoch, der Cyborg John Silver, plant eine Meuterei."]],
+["p5",2003,"Findet Nemo","Finding Nemo","c",["Ein Taucher fängt den kleinen Clownfisch Nemo am Great Barrier Reef.","Sein ängstlicher Vater Marlin schwimmt ihm quer durch den Ozean nach.","Begleitet wird er von Dorie, die alles sofort wieder vergisst."]],
 [44,2003,"Bärenbrüder","Brother Bear","z",["Der junge Jäger Kenai tötet aus Rache einen Bären.","Die Geister verwandeln ihn daraufhin selbst in einen Bären.","Unterwegs mit dem Bärenjungen Koda lernt er die andere Seite kennen."]],
 [45,2004,"Die Kühe sind los","Home on the Range","z",["Einer kleinen Farm im Wilden Westen droht die Versteigerung.","Drei Kühe wollen das Kopfgeld auf einen Viehdieb kassieren.","Der jodelt seine Beute in Trance."]],
+["p6",2004,"Die Unglaublichen – The Incredibles","The Incredibles","c",["Superhelden sind verboten, Familie Parr lebt getarnt in der Vorstadt.","Ein geheimer Auftrag lockt Vater Bob auf eine Vulkaninsel.","Als er in die Falle geht, müssen Helen und die Kinder ihn retten."]],
 [46,2005,"Himmel und Huhn","Chicken Little","c",["Ein Küken löst Panik aus, weil ihm angeblich der Himmel auf den Kopf fällt.","Seitdem gilt es in der Stadt als Witzfigur.","Dann fällt wieder etwas vom Himmel, diesmal sind es Außerirdische."]],
+["p7",2006,"Cars","Cars","c",["Rennwagen Lightning McQueen strandet auf dem Weg zum großen Finale.","Im vergessenen Ort Radiator Springs muss er die Straße reparieren.","Abschleppwagen Hook und Porsche Sally zeigen ihm ein anderes Leben."]],
 [47,2007,"Triff die Robinsons","Meet the Robinsons","c",["Der Waisenjunge Lewis ist ein glückloser Erfinder.","Ein Junge aus der Zukunft nimmt ihn in einer Zeitmaschine mit.","Dort trifft er eine exzentrische Familie und einen Mann mit Melone."]],
+["p8",2007,"Ratatouille","Ratatouille","c",["Die Ratte Remy hat eine feine Nase und will Koch werden.","In Paris lenkt sie den Küchenjungen Linguini an den Haaren durchs Kochen.","Dann kündigt sich der gefürchtete Kritiker Ego an."]],
+["p9",2008,"WALL·E – Der Letzte räumt die Erde auf","WALL·E","c",["Ein kleiner Roboter presst seit 700 Jahren allein den Müll der Erde.","Er verliebt sich in die Sonde EVE und folgt ihr ins All.","Auf dem Raumschiff der Menschen geht es um die Rückkehr zur Erde."]],
 [48,2008,"Bolt – Ein Hund für alle Fälle","Bolt","c",["Der Hund Bolt ist Serienstar und hält seine Superkräfte für echt.","Versehentlich landet er in New York, weit weg vom Studio.","Mit einer Katze und einem Hamster schlägt er sich nach Hollywood durch."]],
+["p10",2009,"Oben","Up","c",["Der Witwer Carl fliegt sein Haus mit tausenden Ballons nach Südamerika.","Unbemerkt ist der Pfadfinder Russell mit an Bord.","Dort treffen sie einen seltenen Vogel und einen besessenen Entdecker."]],
 [49,2009,"Küss den Frosch","The Princess and the Frog","z",["New Orleans in den 1920ern: Die Kellnerin Tiana spart auf ein eigenes Restaurant.","Sie küsst einen verzauberten Prinzen und wird selbst zum Frosch.","Im Sumpf suchen beide nach einem Weg zurück."]],
+["p11",2010,"Toy Story 3","Toy Story 3","c",["Andy zieht aufs College, sein Spielzeug landet im Kindergarten Sunnyside.","Dort herrscht der Plüschbär Lotso wie ein Gefängnisdirektor.","Woody plant mit den anderen den Ausbruch."]],
 [50,2010,"Rapunzel – Neu verföhnt","Tangled","c",["Rapunzel lebt seit ihrer Kindheit eingesperrt in einem Turm.","Der Dieb Flynn Rider versteckt sich dort und wird ihr Begleiter.","Sie will die Lichter sehen, die jedes Jahr an ihrem Geburtstag aufsteigen."]],
 [51,2011,"Winnie Puuh","Winnie the Pooh","z",["I-Aah hat seinen Schwanz verloren, ein Wettbewerb soll Ersatz bringen.","Die Freunde glauben, ein Ungeheuer habe Christopher Robin entführt.","Puuh will eigentlich nur Honig."]],
+["p12",2011,"Cars 2","Cars 2","c",["Lightning McQueen fährt den World Grand Prix in Japan, Italien und England.","Hook wird für einen Geheimagenten gehalten.","Gemeinsam mit zwei echten Spionen deckt er eine Verschwörung auf."]],
+["p13",2012,"Merida – Legende der Highlands","Brave","c",["Die schottische Prinzessin Merida will nicht verheiratet werden.","Ein Hexenzauber verwandelt ihre Mutter in einen Bären.","Bis zum zweiten Sonnenaufgang muss sie den Fluch lösen."]],
 [52,2012,"Ralph reichts","Wreck-It Ralph","c",["Ralph ist seit 30 Jahren der Bösewicht eines Spielautomaten.","Er will endlich eine Medaille und wandert in andere Spiele ab.","Im Rennspiel Sugar Rush trifft er die Außenseiterin Vanellope."]],
+["p14",2013,"Die Monster Uni","Monsters University","c",["Die Vorgeschichte: Mike und Sulley lernen einander im Studium kennen.","Sie können sich nicht ausstehen und fliegen aus dem Schreckprogramm.","Mit einer Außenseitertruppe treten sie bei den Schreckspielen an."]],
 [53,2013,"Die Eiskönigin – Völlig unverfroren","Frozen","c",["Elsa kann Eis und Schnee erschaffen und hält das geheim.","Bei ihrer Krönung verliert sie die Kontrolle und flieht in die Berge.","Ihre Schwester Anna zieht los, um sie und den Sommer zurückzuholen."]],
 [54,2014,"Baymax – Riesiges Robowabohu","Big Hero 6","c",["Das Robotik-Talent Hiro verliert seinen Bruder bei einem Brand.","Zurück bleibt dessen Erfindung, der aufblasbare Pflegeroboter Baymax.","Mit Freunden bildet Hiro ein Heldenteam und sucht den Schuldigen."]],
+["p15",2015,"Alles steht Kopf","Inside Out","c",["Im Kopf der elfjährigen Riley arbeiten Freude, Kummer, Angst, Wut und Ekel.","Nach einem Umzug gehen Freude und Kummer im Gedächtnis verloren.","Riley droht inzwischen jedes Gefühl zu verlieren."]],
+["p16",2015,"Arlo & Spot","The Good Dinosaur","c",["Die Dinosaurier sind nie ausgestorben und betreiben Landwirtschaft.","Der ängstliche Arlo wird vom Fluss weit von daheim fortgerissen.","Der wilde Menschenbub Spot hilft ihm auf dem Heimweg."]],
 [55,2016,"Zoomania","Zootopia","c",["Judy Hopps wird die erste Hasenpolizistin der Tierstadt Zoomania.","Für einen Vermisstenfall spannt sie den Fuchs und Trickbetrüger Nick ein.","Die Spur führt zu einer Verschwörung gegen die Raubtiere."]],
+["p17",2016,"Findet Dorie","Finding Dory","c",["Die vergessliche Dorie erinnert sich plötzlich an ihre Eltern.","Die Spur führt in ein Meeresforschungszentrum in Kalifornien.","Der Krake Hank hilft ihr, Marlin und Nemo suchen sie."]],
 [56,2016,"Vaiana","Moana","c",["Die Häuptlingstochter Vaiana segelt gegen den Willen ihres Vaters aufs Meer.","Sie soll das Herz der Göttin Te Fiti zurückbringen.","Dafür braucht sie den Halbgott Maui, der es einst gestohlen hat."]],
+["p18",2017,"Cars 3: Evolution","Cars 3","c",["Eine neue Generation von Rennwagen hängt Lightning McQueen ab.","Nach einem schweren Unfall arbeitet er an seiner Rückkehr.","Trainerin Cruz Ramirez wollte selbst einmal Rennen fahren."]],
+["p19",2017,"Coco – Lebendiger als das Leben!","Coco","c",["Miguel will Musiker werden, seine Familie hat Musik verboten.","Am Tag der Toten gerät er ins Reich der Verstorbenen.","Mit dem Skelett Héctor sucht er seinen Ururgroßvater."]],
+["p20",2018,"Die Unglaublichen 2","Incredibles 2","c",["Elastigirl soll für die Rückkehr der Superhelden werben.","Bob bleibt bei den Kindern, und Baby Jack-Jack entwickelt Kräfte.","Der Schurke Screenslaver hypnotisiert die Menschen über Bildschirme."]],
 [57,2018,"Chaos im Netz","Ralph Breaks the Internet","c",["Das Lenkrad von Vanellopes Spielautomat geht kaputt.","Ralph und sie suchen im Internet nach dem Ersatzteil.","Vanellope gefällt es dort, die Freundschaft gerät unter Druck."]],
+["p21",2019,"A Toy Story: Alles hört auf kein Kommando","Toy Story 4","c",["Bonnie bastelt aus einem Göffel die Figur Forky, die lieber Müll wäre.","Auf einem Familienausflug geht Forky verloren.","Woody sucht ihn und trifft Porzellinchen wieder."]],
 [58,2019,"Die Eiskönigin II","Frozen II","c",["Elsa hört eine Stimme, die sie nach Norden ruft.","Mit Anna, Kristoff, Olaf und Sven reist sie in einen verwunschenen Wald.","Dort liegt die Antwort auf die Herkunft ihrer Kräfte."]],
+["p22",2020,"Onward: Keine halben Sachen","Onward","c",["Zwei Elfenbrüder wollen ihren toten Vater für einen Tag zurückholen.","Der Zauber gelingt nur zur Hälfte: Es erscheinen bloß die Beine.","Bis Sonnenuntergang müssen sie einen zweiten Zauberstein finden."]],
+["p23",2020,"Soul","Soul","c",["Der Musiklehrer Joe verunglückt am Tag seines großen Jazz-Auftritts.","Seine Seele landet dort, wo neue Seelen auf das Leben vorbereitet werden.","Mit der lebensunlustigen Seele 22 sucht er den Weg zurück."]],
 [59,2021,"Raya und der letzte Drache","Raya and the Last Dragon","c",["Das Reich Kumandra ist zerfallen, Schattenwesen versteinern die Menschen.","Die Kriegerin Raya sucht Sisu, den letzten Drachen.","Gemeinsam sammeln sie die Teile eines zerbrochenen Drachenjuwels."]],
+["p24",2021,"Luca","Luca","c",["Das junge Seeungeheuer Luca sieht an Land wie ein Mensch aus.","Mit seinem Freund Alberto verbringt er den Sommer in einem Dorf in Ligurien.","Jeder Tropfen Wasser kann die beiden verraten."]],
 [60,2021,"Encanto","Encanto","c",["Die Madrigals leben in einem magischen Haus in den Bergen Kolumbiens.","Jedes Familienmitglied hat eine Gabe, nur Mirabel nicht.","Als die Magie schwindet, geht ausgerechnet sie der Ursache nach."]],
+["p25",2022,"Rot","Turning Red","c",["Die 13-jährige Mei lebt 2002 in Toronto mit einer strengen Mutter.","Bei starken Gefühlen wird sie zum riesigen roten Panda.","Ein Ritual soll das beenden, doch Mei gefällt der Panda."]],
+["p26",2022,"Lightyear","Lightyear","c",["Der Film, der Andy in „Toy Story“ zum Fan von Buzz Lightyear machte.","Buzz strandet mit seiner Crew auf einem fremden Planeten.","Jeder Testflug kostet ihn Jahre, dann tauchen Zurgs Roboter auf."]],
 [61,2022,"Strange World","Strange World","c",["Die Farmerfamilie Clade lebt von einer Pflanze, die Energie liefert.","Als diese erkrankt, steigt eine Expedition in eine unbekannte Unterwelt.","Drei Generationen müssen sich dabei zusammenraufen."]],
+["p27",2023,"Elemental","Elemental","c",["In Element City leben Feuer, Wasser, Erde und Luft nebeneinander.","Feuermädchen Ember soll den Laden ihres Vaters übernehmen.","Dann verliebt sie sich in Wade, der aus Wasser besteht."]],
 [62,2023,"Wish","Wish","c",["Im Königreich Rosas verwahrt König Magnifico die Wünsche seiner Untertanen.","Die 17-jährige Asha erkennt, dass er die meisten nie erfüllen will.","Ihr eigener Wunsch holt einen Stern vom Himmel."]],
+["p28",2024,"Alles steht Kopf 2","Inside Out 2","c",["Riley ist 13, in ihrem Kopf ziehen neue Gefühle ein.","Zweifel übernimmt das Kommando und sperrt die alten Emotionen weg.","Im Eishockey-Camp verrät Riley beinahe ihre Freundinnen."]],
 [63,2024,"Vaiana 2","Moana 2","c",["Drei Jahre später empfängt Vaiana einen Ruf ihrer Vorfahren.","Mit eigener Crew und Maui segelt sie in ferne Gewässer.","Sie soll eine versunkene Insel finden und einen Fluch brechen."]],
+["p29",2025,"Elio","Elio","c",["Der elfjährige Waise Elio wünscht sich, von Außerirdischen entführt zu werden.","Im Communiversum hält man ihn für den Botschafter der Erde.","Er freundet sich mit Glordon an, dem Sohn eines Kriegsherrn."]],
 [64,2025,"Zoomania 2","Zootopia 2","c",["Judy und Nick sind jetzt offiziell Partner bei der Polizei.","Eine Schlange taucht in der Stadt auf und stellt alles auf den Kopf.","Die Ermittlung führt sie verdeckt in unbekannte Viertel."]],
+["p30",2026,"Hoppers","Hoppers","c",["Die Studentin Mabel schlüpft mit ihrem Bewusstsein in einen Roboterbiber.","So will sie eine Lichtung vor dem Straßenbau des Bürgermeisters retten.","Ihr Eingreifen bringt die Tiere gegen die Menschen auf."]],
+["p31",2026,"Toy Story 5","Toy Story 5","c",["Bonnie spielt nur noch mit ihrem neuen Tablet Lilypad.","Jessie fürchtet, wieder vergessen zu werden.","Die Spielzeuge suchen einen Weg, wie Bonnie echte Freunde findet."]],
 [65,2026,"Wie verhext","Hexed","c",["Die Teenagerin Billie setzt versehentlich verborgene Kräfte frei.","Aus der Vorstadt gerät sie in das magische Reich Hex.","Dort stößt sie auch auf Geheimnisse ihrer eigenen Familie."]]
 ];
 
@@ -211,9 +253,17 @@ const TRAILER = {
   46: "_mpQrAZRFtI", 47: "ucu4N6R6Qgc", 48: "4QEq_2t6-RU", 49: "i2sfvJEbdRM", 50: "RB-mzrCSPLY",
   51: "16jgmlfp2dQ", 52: "8Zaxu7Smbe0", 53: "ddWbQLYjU3c", 54: "x0VWt5gINLs", 55: "GIshH9EXIUA",
   56: "X-PjTz0BG44", 57: "qNXVobSBfm4", 58: "KabGr2rn4U0", 59: "c3ELtMPcmQw", 60: "sQcdkDYlyHE",
-  61: "O4wYYr7huD0", 62: "kMtv4jItPOw", 63: "rrphPUMHm7I", 64: "LS1ab3AmPs4", 65: "YrnG3rPGVNw"
+  61: "O4wYYr7huD0", 62: "kMtv4jItPOw", 63: "rrphPUMHm7I", 64: "LS1ab3AmPs4", 65: "YrnG3rPGVNw",
+  p1: "wA_DGWIZh6U", p2: "w4QENNyfi4o", p3: "mVkWL5FWdps", p4: "sJwCImesBEU", p5: "1vlQJaM4HIY",
+  p6: "HU0ts1htR80", p7: "OqCxtTNPLT0", p8: "wlCAq45TcxU", p9: "7-sMNwm_dqM", p10: "GiKIZghXy0M",
+  p11: "P6jMPoIXG1g", p12: "YesNmBBBBX8", p13: "2wLUi5qlVEc", p14: "hJ9PHnxSolo", p15: "xhHkk1q04GA",
+  p16: "_RbAkkWo_PM", p17: "0d6TZv5gtKo", p18: "P4CF3ctc5XY", p19: "Sg9ScUuOaCA", p20: "0f1fZgnhmJw",
+  p21: "3hgDlyvuH6Q", p22: "b_DWYvZ4e08", p23: "_hXw9dxvZo0", p24: "-NgWZkLD-oc", p25: "WON-guvrGsI",
+  p26: "DpOO19tPd8I", p27: "p8am3eC3UOc", p28: "iEHjmWGFPa8", p29: "qqTCZq7n6ms", p30: "Hjqb6o-Hih4",
+  p31: "GlHL_3smXSE"
 };
-// Nummer: Kennung der Filmseite auf Disney+ (Quelle: https://www.disneyplus.com/explore/articles/disney-animated-movies)
+// Nummer: Kennung der Filmseite auf Disney+ (Quellen: https://www.disneyplus.com/explore/articles/disney-animated-movies
+// und https://www.disneyplus.com/explore/articles/pixar-movies-in-release-order)
 const DISNEYPLUS = {
   1: "f51f7e6c-2d9a-443c-9831-f3cc22e822b4",
   2: "bfe9c61c-f7f3-4e39-94bb-376bf2162c28",
@@ -277,11 +327,242 @@ const DISNEYPLUS = {
   61: "30c7bfa8-63f8-4bfe-b257-e64fa816c8da",
   62: "d376ee33-6f33-48cf-99bb-2132c3d8183f",
   63: "a21ee2fc-421e-4839-bfcc-0bf2ba815875",
-  64: "8f08a8df-8b2f-49e1-9130-1e842b90f185"
+  64: "8f08a8df-8b2f-49e1-9130-1e842b90f185",
+  p1: "f6174ebf-cb92-453c-a52b-62bb3576e402",
+  p2: "c255a738-ee7f-4569-ba89-acacb6e5cefb",
+  p3: "55bb8618-baac-449e-9f63-f402f41371a2",
+  p4: "3c90b85f-ba5e-4351-be87-e625d5706952",
+  p5: "37b62808-2368-4688-9410-2dcf7461e258",
+  p6: "850b6e92-07ea-4211-b3c3-cbbf1de045fa",
+  p7: "9c1b0ec2-2e4e-4717-89fb-bdf3a45523df",
+  p8: "ab7c4e29-04f1-46dd-931a-d43be1ce0f8c",
+  p9: "280395a4-d5ef-4dd0-bd09-d91c31593d3d",
+  p10: "f820c0a3-e646-4b75-8dd1-87f6d776c32b",
+  p11: "95e7b2ce-5f45-4923-976d-b7e9968a7357",
+  p12: "fe92916d-0f0e-47ad-ad34-5931e59b42ea",
+  p13: "afc32deb-a674-4d4b-a87a-bb2b2bf8ef01",
+  p14: "9b76e5cf-4005-4f0b-ae54-e65f3a6ccb61",
+  p15: "d4b87168-7d0b-49bc-b138-457ab7723feb",
+  p16: "00cf5fd3-e005-4e42-a50e-989b7c78003f",
+  p17: "1898d521-c10f-46ca-b253-432a9eb5416f",
+  p18: "610e18a4-d8d8-43b5-8051-672655e715f3",
+  p19: "ce1ccdca-f468-4960-b67c-026b01ba42ab",
+  p20: "9da2c0fb-a380-4180-b67f-006fbaaa89ab",
+  p21: "97d822a3-7dad-4d85-8350-ce4f8642511e",
+  p22: "8ae3cf63-a15a-465e-90d2-25fa32257894",
+  p23: "5f055dc5-cc07-43f2-839e-bf073b16a823",
+  p24: "f28b825f-c207-406b-923a-67f85e6d90e0",
+  p25: "2197b4d6-969e-4491-82c8-fde67341404c",
+  p26: "9f16a71b-8f93-455e-8d40-ae72d3dde6f7",
+  p27: "8b489955-d30c-45b6-90ee-ae70f92bd431",
+  p28: "ec9f9fa3-fbae-4a25-b722-12c3b8ab0ef4",
+  p29: "367ee1b6-1a50-413a-96f6-655175166f38",
+  p30: "38ce207f-bd54-4e94-92b9-5854b5a409fe",
+  p31: "c99203fc-eeff-4531-a35e-1f558bedce4f"
 };
-const OHNE_DISNEYPLUS = { 8: "Nicht auf Disney+", 65: "Noch nicht auf Disney+, seit November 2026 im Kino" };
+const OHNE_DISNEYPLUS = { 8: "Nicht auf Disney+, nur als englische Import-DVD", 65: "Noch nicht auf Disney+, seit November 2026 im Kino" };
 // Kein deutscher Trailer gefunden
 const ENGLISCH = new Set([2, 6, 7, 8, 9, 10, 11, 17, 22, 27, 38]);
+
+// Altersempfehlung (nicht Altersfreigabe). JMK = Positivkennzeichnung der österreichischen Jugendmedienkommission,
+// https://jmkextern.bmb.gv.at/: [Alter, a = annehmbar / e = empfehlenswert / s = sehr empfehlenswert, FILID]
+const JMK = {
+  39: [10, "a", 15797],
+  40: [6, "a", 15741],
+  41: [10, "a", 16060],
+  42: [6, "e", 16020],
+  43: [10, "e", 15315],
+  44: [8, "e", 16508],
+  45: [6, "a", 15214],
+  46: [6, "a", 15307],
+  47: [6, "e", 15310],
+  48: [8, "e", 15321],
+  49: [8, "e", 15753],
+  50: [6, "a", 15926],
+  51: [4, "e", 15756],
+  52: [10, "e", 17116],
+  53: [8, "a", 17515],
+  54: [10, "e", 18173],
+  55: [8, "s", 18774],
+  56: [8, "a", 19202],
+  57: [10, "a", 20616],
+  58: [6, "e", 21184],
+  59: [8, "e", 21602],
+  60: [8, "e", 21899],
+  61: [8, "a", 22282],
+  62: [8, "e", 22673],
+  63: [8, "a", 23028],
+  64: [8, "s", 23593],
+  65: [8, "a", 24148],
+  p3: [6, "e", 15316],
+  p4: [6, "s", 15386],
+  p5: [6, "s", 16025],
+  p6: [10, "a", 16528],
+  p7: [6, "s", 16102],
+  p8: [8, "s", 15322],
+  p9: [6, "e", 15326],
+  p10: [8, "e", 15971],
+  p11: [6, "e", 16101],
+  p12: [8, "a", 16494],
+  p13: [6, "e", 16978],
+  p14: [6, "e", 17322],
+  p15: [6, "s", 18537],
+  p17: [6, "a", 19033],
+  p18: [6, "a", 19816],
+  p19: [8, "e", 19919],
+  p20: [10, "a", 20380],
+  p21: [8, "s", 21030],
+  p22: [8, "e", 21337],
+  p26: [10, "a", 22120],
+  p27: [6, "s", 22495],
+  p28: [8, "s", 22947],
+  p29: [8, "e", 23382],
+  p30: [10, "a", 23793],
+  p31: [8, "e", 23870]
+};
+// Wo die JMK nichts empfiehlt (vor 2000 oder nur auf Disney+): Elternratgeber FLIMMO, [Alter, Seite]
+const FLIMMO = {
+  1: [5, "1650/schneewittchen-und-die-sieben-zwerge-1937"],
+  2: [7, "2579/pinocchio-1940"],
+  5: [5, "1803/bambi"],
+  11: [7, "7169/die-abenteuer-von-ichabod-und-taddaeus-kroete"],
+  12: [5, "6236/cinderella-1950"],
+  13: [7, "4632/alice-im-wunderland-1951"],
+  15: [7, "1827/susi-und-strolch-1955"],
+  16: [7, "2092/dornroeschen-1959"],
+  17: [5, "1808/101-dalmatiner"],
+  18: [7, "301/die-hexe-und-der-zauberer"],
+  19: [5, "819/das-dschungelbuch-1967"],
+  20: [5, "1019/the-aristocats"],
+  21: [7, "1565/robin-hood-1973"],
+  22: [5, "5153/die-vielen-abenteuer-von-winnie-puuh"],
+  23: [7, "4553/bernard-und-bianca---die-maeusepolizei"],
+  24: [5, "4320/cap-und-capper"],
+  25: [9, "4066/taran-und-der-zauberkessel"],
+  26: [7, "4542/basil,-der-grosse-maeusedetektiv"],
+  27: [5, "6608/oliver---co."],
+  28: [5, "1652/arielle,-die-meerjungfrau-1989"],
+  29: [5, "5616/bernard-und-bianca-im-kaenguruland"],
+  30: [7, "2783/die-schoene-und-das-biest-1991"],
+  31: [7, "2262/aladdin-1992"],
+  32: [7, "2399/der-koenig-der-loewen-1994"],
+  33: [7, "2788/pocahontas"],
+  34: [9, "3319/der-gloeckner-von-notre-dame"],
+  35: [7, "1053/hercules-1997"],
+  36: [7, "312/mulan-1998"],
+  37: [7, "2822/tarzan-1999"],
+  p1: [7, "1792/toy-story"],
+  p2: [7, "1705/das-grosse-krabbeln"],
+  p23: [11, "1711/soul"],
+  p24: [7, "1978/luca"],
+  p25: [9, "3440/rot"]
+};
+// Sonderfälle: [Alter oder "", Text, Adresse]
+const ALTER_SONST = {
+  4: [5, "Kinderfilmwelt", "https://www.kinderfilmwelt.de/filmpool/film/dumbo-der-fliegende-elefant"],
+  14: ["", "FLIMMO hält ihn für pädagogisch problematisch", "https://www.flimmo.de/besprechung/1785/peter-pan"],
+  p16: [8, "JMK ohne Empfehlung, erst ab 8 frei", "https://jmkextern.bmb.gv.at/app/detail.aspx?FILID=18713"]
+};
+const PRAEDIKAT = { a: "annehmbar", e: "empfehlenswert", s: "sehr empfehlenswert" };
+// Aufregendster Moment
+const MOMENT = {
+  1: "Schneewittchen beißt in den vergifteten Apfel, die Zwerge jagen die Hexe im Gewitter auf den Felsen.",
+  2: "Der Riesenwal Monstro verfolgt Pinocchio und Geppetto auf ihrem Floß.",
+  3: "In der „Nacht auf dem kahlen Berge“ ruft der Dämon Chernabog die Geister der Toten.",
+  4: "Dumbo stürzt vom brennenden Turm und beginnt im letzten Moment zu fliegen.",
+  5: "Der Schuss auf der verschneiten Wiese, nach dem Bambi seine Mutter vergeblich sucht.",
+  6: "Das kleine Postflugzeug Pedro gerät in den Anden in einen Sturm.",
+  7: "Panchito fliegt mit Donald und José auf einem Zauberteppich im Sturzflug über Mexiko.",
+  8: "Peter und seine Tiere stehen dem Wolf gegenüber.",
+  9: "Der Riese Willie entdeckt Micky auf dem Esstisch und nimmt die Verfolgung auf.",
+  10: "Der kleine Schlepper Little Toot kämpft im Sturm um ein Schiff in Seenot.",
+  11: "Der kopflose Reiter jagt Ichabod durch den nächtlichen Wald bis zur Brücke.",
+  12: "Die Mäuse schleppen den Schlüssel zum Turm hinauf, während unten schon der Schuh anprobiert wird.",
+  13: "Die Herzkönigin lässt Alice köpfen, und das ganze Kartenheer ist hinter ihr her.",
+  14: "Peter Pan und Käpt’n Hook duellieren sich in der Takelage, unten wartet das Krokodil.",
+  15: "Strolch kämpft im Kinderzimmer gegen die Ratte und wird dann vom Hundefänger abgeholt.",
+  16: "Malefiz wird zum Drachen und stellt sich Prinz Philipp in der Dornenhecke entgegen.",
+  17: "Cruella rast wie von Sinnen hinter dem Lastwagen mit den Welpen durch den Schnee.",
+  18: "Merlin und Madame Mim verwandeln sich im Zauberduell in immer gefährlichere Tiere.",
+  19: "Mogli bindet Shir Khan bei Gewitter einen brennenden Ast an den Schwanz.",
+  20: "Edgar sperrt die Katzen in eine Truhe nach Timbuktu, O’Malley und die Straßenkatzen greifen ein.",
+  21: "Robin Hood rettet sich aus dem brennenden Schloss mit einem Sprung in den Burggraben.",
+  22: "Bei der großen Flut treiben Puuh und Ferkel auf den Wasserfall zu.",
+  23: "Penny holt den Diamanten aus der Höhle, während das Wasser steigt.",
+  24: "Ein riesiger Bär greift Capper und seinen Herrn an, und Cap stellt sich dazwischen.",
+  25: "Aus dem Schwarzen Kessel steigt die Armee der Toten.",
+  26: "Basil und Rattenzahn kämpfen im Uhrwerk und auf den Zeigern von Big Ben.",
+  27: "Sykes verfolgt die Bande mit dem Auto bis in den U-Bahn-Tunnel, ein Zug kommt entgegen.",
+  28: "Ursula wächst zur Riesin an und wühlt das Meer zu einem Strudel auf.",
+  29: "Der Wilderer McLeach lässt Cody am Seil über einem Fluss voller Krokodile hängen.",
+  30: "Gaston stellt das Biest im Regen auf dem Dach des Schlosses.",
+  31: "Dschafar wird zur Riesenschlange, während Jasmin in der Sanduhr versinkt.",
+  32: "In der Schlucht rast eine Gnuherde auf Simba zu, Mufasa kommt zu seiner Rettung.",
+  33: "Pocahontas wirft sich vor John Smith, als ihr Vater ihn hinrichten will.",
+  34: "Quasimodo rettet Esmeralda vom Scheiterhaufen, Frollo verfolgt beide auf die Türme.",
+  35: "Hercules springt in den Fluss der Toten, um Megs Seele zu holen.",
+  36: "Mulan löst mit der letzten Rakete eine Lawine auf das Hunnenheer aus.",
+  37: "Tarzan kämpft im Sturm mit Clayton hoch oben in den Lianen.",
+  38: "Im „Feuervogel“ weckt die Waldfee den Vulkan, der den ganzen Wald verbrennt.",
+  39: "Der Meteorit schlägt ein, und die Feuerwand rollt auf die Insel zu.",
+  40: "Kuzco und Pacha hängen Rücken an Rücken über einer Schlucht voller Krokodile.",
+  41: "Der Leviathan greift das U-Boot an, nur wenige Rettungskapseln entkommen.",
+  42: "Stitch verfolgt Gantus Raumschiff, in dem Lilo gefangen ist.",
+  43: "Jim steuert sein Solarbrett durch den explodierenden Planeten zum rettenden Portal.",
+  44: "Kenai erkennt, dass die Bärin, die er getötet hat, Kodas Mutter war.",
+  45: "Die Kühe stellen Alameda Slim nach wilder Jagd auf dem Minenzug.",
+  46: "Die Außerirdischen fallen über die Stadt her, und niemand glaubt dem Küken.",
+  47: "Die Melone Doris hat die Zukunft erobert, und Lewis steht allein gegen sie.",
+  48: "Das Filmstudio brennt, und Bolt läuft zu Penny in die Flammen.",
+  49: "Dr. Facilier hetzt seine Schattengeister durch den Karneval von New Orleans.",
+  50: "Gothel sticht Flynn nieder, und Rapunzel will für sein Leben ihre Freiheit aufgeben.",
+  51: "Alle Freunde sitzen in der Grube fest, die sie dem Ungeheuer Balzrück gegraben haben.",
+  52: "Ralph stürzt sich vom Cola-Berg, um die Käferplage aus Sugar Rush zu vernichten.",
+  53: "Anna wirft sich vor Hans’ Schwert und erstarrt zu Eis.",
+  54: "Hiro und Baymax fliegen durch das zerfallende Portal, um Abigail zu retten.",
+  55: "Judy ist mit dem scheinbar wild gewordenen Nick in der Museumsgrube eingeschlossen.",
+  56: "Vaiana geht der Lavadämonin Te Kā durch das geteilte Meer entgegen.",
+  57: "Tausende Ralph-Kopien türmen sich zu einem Riesen und greifen nach Vanellope.",
+  58: "Elsa erfriert in Ahtohallan, und Anna lockt die Steinriesen zum Staudamm.",
+  59: "Raya gibt ihr Juwelstück aus der Hand und lässt sich versteinern.",
+  60: "Das magische Haus stürzt ein, und Mirabel rettet die Kerze.",
+  61: "Die Familie merkt, dass sie im Inneren eines riesigen Lebewesens unterwegs ist und es gerade tötet.",
+  62: "König Magnifico fesselt das ganze Volk mit verbotener Magie.",
+  63: "Der Sturmgott Nalo trifft Vaiana mit einem Blitz, als sie die versunkene Insel berührt.",
+  64: "Judy ist vergiftet, und Nick kämpft um das Gegengift.",
+  65: "Billie und ihre Mutter stellen sich der Großmutter, die Hex die Magie raubt.",
+  p1: "Woody und Buzz jagen mit der Rakete am Rücken dem Umzugswagen nach.",
+  p2: "Ein echter Vogel taucht auf und hält Oberheuschrecke Hopper für Futter.",
+  p3: "Woody holt Jessie aus dem Fahrwerk eines startenden Flugzeugs.",
+  p4: "Verfolgungsjagd auf tausenden Türen, die durch die Fabrikhalle rasen.",
+  p5: "Der Hai Bruce wittert Blut und jagt Marlin und Dorie durch das U-Boot-Wrack.",
+  p6: "Syndromes Raketen treffen das Flugzeug, in dem Helen mit den Kindern sitzt.",
+  p7: "McQueen bremst vor der Ziellinie, um den verunglückten King ins Ziel zu schieben.",
+  p8: "Kritiker Ego nimmt den ersten Bissen, gekocht von einer Küche voller Ratten.",
+  p9: "WALL·E stemmt sich gegen die schließende Plattform und wird zerdrückt.",
+  p10: "Carl und Muntz kämpfen im Luftschiff, Russell hängt am Gartenschlauch in der Luft.",
+  p11: "Die Spielzeuge rutschen auf den Verbrennungsofen zu und fassen einander an den Händen.",
+  p12: "Hook trägt eine Bombe an sich und rast damit durch London.",
+  p13: "Der Dämonenbär Mor’du greift im Steinkreis an, und Meridas Mutter wirft sich ihm entgegen.",
+  p14: "Mike und Sulley sitzen in der Menschenwelt fest und müssen Erwachsene erschrecken.",
+  p15: "Bing Bong springt in der Schlucht des Vergessens vom Wagen, damit Freude hinauskommt.",
+  p16: "Die Flutwelle reißt Arlos Vater vor seinen Augen fort.",
+  p17: "Dorie und Hank lenken einen Lastwagen über die Klippe ins Meer.",
+  p18: "McQueen überschlägt sich im letzten Rennen der Saison.",
+  p19: "Miguel singt Mamá Coco das Lied vor, bevor sie Héctor für immer vergisst.",
+  p20: "Das hypnotisierte Schiff rast ungebremst auf die Stadt zu.",
+  p21: "Woody schleicht im Antiquitätenladen an den stummen Bauchrednerpuppen vorbei.",
+  p22: "Ian geht auf einer unsichtbaren Brücke über den Abgrund, das Sicherungsseil ist längst weg.",
+  p23: "Joe sucht 22, die als verlorene Seele im Dunkeln verschwunden ist.",
+  p24: "Beim Radrennen beginnt es zu regnen, und Luca verwandelt sich vor dem ganzen Dorf.",
+  p25: "Meis Mutter stürmt als haushoher Panda das Konzert im Stadion.",
+  p26: "Zurg nimmt den Helm ab, und Buzz steht seinem älteren Ich gegenüber.",
+  p27: "Die Flut bricht in den Laden ein, und Wade verdampft in der Hitze neben Ember.",
+  p28: "Zweifel wirbelt so schnell um das Schaltpult, dass Riley eine Panikattacke bekommt.",
+  p29: "Elio und Tante Olga steuern das Raumschiff durch ein Trümmerfeld, Funkamateure weisen den Weg.",
+  p30: "Ein Waldbrand bricht aus, und die Tiere öffnen den Damm.",
+  p31: "Die Spielzeuge jagen dem Spendenlaster nach, in dem Lilypad verschwindet."
+};
 
 const el = (tag, klasse, text) => {
   const n = document.createElement(tag);
@@ -311,6 +592,14 @@ function abspielen(bild, id, titel) {
   bild.replaceWith(halter);
 }
 
+function alter(nr) {
+  const [ab, quelle, seite] = JMK[nr] ? [JMK[nr][0], "JMK, " + PRAEDIKAT[JMK[nr][1]], "https://jmkextern.bmb.gv.at/app/detail.aspx?FILID=" + JMK[nr][2]]
+    : FLIMMO[nr] ? [FLIMMO[nr][0], "FLIMMO", "https://www.flimmo.de/besprechung/" + FLIMMO[nr][1]]
+    : ALTER_SONST[nr] || ["", "", ""];
+  if (!seite) return ["keine gefunden"];
+  return [ab ? "ab " + ab + " Jahren (" : "keine (", link(quelle, seite), ")"];
+}
+
 for (const [nr, jahr, titel, original, technik, zeilen] of FILME) {
   const jz = Math.floor(jahr / 10) * 10;
   if (!gruppen.has(jz)) {
@@ -323,6 +612,7 @@ for (const [nr, jahr, titel, original, technik, zeilen] of FILME) {
     nav.insertBefore(a, $("treffer"));
     gruppen.set(jz, { abschnitt, ul, a, filme: [] });
   }
+  const pixar = String(nr).startsWith("p");
   const id = TRAILER[nr];
   const li = el("li", "film");
   const bild = el("button", "bild");
@@ -337,9 +627,11 @@ for (const [nr, jahr, titel, original, technik, zeilen] of FILME) {
 
   const text = el("div");
   const meta = el("p", "meta");
-  meta.append(el("b", "", jahr), " · Nr. " + nr + (original !== titel ? " · " + original : ""));
+  meta.append(el("b", "", jahr), " · " + (pixar ? "Pixar Nr. " + nr.slice(1) : "Disney Nr. " + nr) + (original !== titel ? " · " + original : ""));
   const kurz = el("ul", "kurz");
   for (const z of zeilen) kurz.append(el("li", "", z));
+  const dazu = el("p", "dazu");
+  dazu.append(el("b", "", "Aufregendster Moment: "), MOMENT[nr], el("br"), el("b", "", "Altersempfehlung: "), ...alter(nr));
   const links = el("p", "links");
   if (DISNEYPLUS[nr]) {
     const film = link("Film auf Disney+", "https://www.disneyplus.com/de-at/browse/entity-" + DISNEYPLUS[nr]);
@@ -352,21 +644,22 @@ for (const [nr, jahr, titel, original, technik, zeilen] of FILME) {
   links.append(link("Trailer auf YouTube", "https://www.youtube.com/watch?v=" + id),
     link("Wikipedia", "https://de.wikipedia.org/w/index.php?search=" + encodeURIComponent(titel + " Film " + jahr)));
   if (ENGLISCH.has(nr)) links.append(el("span", "schild", "Trailer auf Englisch"));
-  text.append(meta, el("h3", "", titel), kurz, links);
+  text.append(meta, el("h3", "", titel), kurz, dazu, links);
   li.append(bild, text);
   const g = gruppen.get(jz);
   g.ul.append(li);
-  g.filme.push({ li, technik, text: [titel, original, jahr].join(" ").toLowerCase() });
+  g.filme.push({ li, technik, studio: pixar ? "pixar" : "disney", text: [titel, original, jahr].join(" ").toLowerCase() });
 }
 
 let technikWahl = "";
+const studios = { disney: true, pixar: true };
 function filtern() {
   const s = $("suche").value.trim().toLowerCase();
   let summe = 0;
   for (const g of gruppen.values()) {
     let n = 0;
     for (const f of g.filme) {
-      const passt = (!technikWahl || f.technik === technikWahl) && f.text.includes(s);
+      const passt = studios[f.studio] && (!technikWahl || f.technik === technikWahl) && f.text.includes(s);
       f.li.hidden = !passt;
       n += passt;
     }
@@ -381,6 +674,11 @@ const knoepfe = document.querySelectorAll(".technik button");
 for (const k of knoepfe) k.addEventListener("click", () => {
   technikWahl = k.dataset.t;
   for (const x of knoepfe) x.setAttribute("aria-pressed", String(x === k));
+  filtern();
+});
+for (const k of document.querySelectorAll(".studios button")) k.addEventListener("click", () => {
+  studios[k.dataset.s] = !studios[k.dataset.s];
+  k.setAttribute("aria-pressed", String(studios[k.dataset.s]));
   filtern();
 });
 filtern();

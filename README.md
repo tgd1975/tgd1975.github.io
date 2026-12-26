@@ -10,8 +10,8 @@ Link zum Quelltext.
 
 ## Unterseite `disney/`
 
-Alle Langfilme der Walt Disney Animation Studios mit Kurzfassung und Trailer: https://tgd1975.github.io/disney/. Eine
-einzelne Datei (`disney/index.html`); fällt ein Trailer auf YouTube weg, dort in `TRAILER` die Video-ID tauschen.
+Alle Langfilme der Walt Disney Animation Studios und von Pixar mit Kurzfassung, aufregendstem Moment,
+Altersempfehlung (JMK, sonst FLIMMO) und Trailer: https://tgd1975.github.io/disney/. Eine einzelne Datei (`disney/index.html`); fällt ein Trailer auf YouTube weg, dort in `TRAILER` die Video-ID tauschen.
 `https://tgd1975.github.io/disney/#pruefen` spielt alle Trailer an und nennt die, die nicht mehr gehen.
 
 ## Neues Projekt aufnehmen
