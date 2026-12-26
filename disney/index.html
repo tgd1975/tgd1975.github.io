@@ -292,6 +292,7 @@ const el = (tag, klasse, text) => {
 const link = (text, href) => {
   const a = el("a", "", text);
   a.href = href;
+  if (!href.startsWith("#")) { a.target = "_blank"; a.rel = "noopener"; }
   return a;
 };
 const $ = id => document.getElementById(id);
