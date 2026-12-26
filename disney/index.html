@@ -69,7 +69,9 @@
   .meta { margin: 0; color: var(--leise); font-size: 0.9rem; font-variant-numeric: tabular-nums; }
   .meta b { color: var(--text); }
   .kurz { margin: 0 0 0.6rem; padding: 0; list-style: none; font-size: 0.97rem; }
-  .links { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; margin: 0; font-size: 0.85rem; }
+  .links { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; align-items: center; margin: 0; font-size: 0.85rem; }
+  .knopf { padding: 0.4rem 0.8rem; color: #fff; background: var(--link); border-radius: 0.4rem; font-weight: 600; text-decoration: none; }
+  .knopf:hover { background: var(--text); }
   .schild { padding: 0.05rem 0.45rem; color: var(--leise); background: var(--schild); border-radius: 0.3rem; }
   .hinweise { margin-top: 2.5rem; color: var(--leise); font-size: 0.9rem; }
   .hinweise p { max-width: 46rem; margin: 0 0 0.6rem; }
@@ -90,7 +92,7 @@
   <p class="zurueck"><a href="../">Alle Projekte</a></p>
   <header>
     <h1>Disney-Zeichentrickfilme, chronologisch</h1>
-    <p class="unterzeile">Alle 65 Langfilme der Walt Disney Animation Studios von 1937 bis 2026, jeweils mit drei Zeilen Inhalt und Trailer. Ein Klick auf das Bild startet den Trailer.</p>
+    <p class="unterzeile">Alle 65 Langfilme der Walt Disney Animation Studios von 1937 bis 2026, jeweils mit drei Zeilen Inhalt und Trailer. Ein Klick auf das Bild startet den Trailer, der rote Knopf führt zum ganzen Film auf Disney+.</p>
   </header>
 
   <div class="leiste-oben">
@@ -108,6 +110,7 @@
 
   <div class="hinweise">
     <p>Gezählt sind die Langfilme des Studios in seiner eigenen Reihenfolge, ohne Pixar, andere Disney-Trickstudios, Fortsetzungen fürs Heimkino und Realfilme mit Trickanteil. Das Jahr ist das der Uraufführung.</p>
+    <p>Für die Filme auf Disney+ braucht es ein eigenes Abo.</p>
     <p>Bilder und Trailer kommen direkt von YouTube und gehören den jeweiligen Rechteinhabern. Schon die Vorschaubilder werden von Google-Servern geladen, der Player erst nach dem Klick. Bei älteren Filmen stammt der Trailer meist aus einer späteren Kino-, DVD- oder Fernsehauswertung. Private Seite ohne Verbindung zu Disney.</p>
   </div>
 </div>
@@ -210,6 +213,73 @@ const TRAILER = {
   56: "X-PjTz0BG44", 57: "qNXVobSBfm4", 58: "KabGr2rn4U0", 59: "c3ELtMPcmQw", 60: "sQcdkDYlyHE",
   61: "O4wYYr7huD0", 62: "kMtv4jItPOw", 63: "rrphPUMHm7I", 64: "LS1ab3AmPs4", 65: "YrnG3rPGVNw"
 };
+// Nummer: Kennung der Filmseite auf Disney+ (Quelle: https://www.disneyplus.com/explore/articles/disney-animated-movies)
+const DISNEYPLUS = {
+  1: "f51f7e6c-2d9a-443c-9831-f3cc22e822b4",
+  2: "bfe9c61c-f7f3-4e39-94bb-376bf2162c28",
+  3: "f08e9233-5325-45ac-a070-134f9725f1fd",
+  4: "d71e65f7-36f1-4ae1-9e3b-4a794d0c970c",
+  5: "c5350c37-0c8f-4094-8e63-72bfef0a0b08",
+  6: "e7f7f95a-cd36-477a-a560-ec8b7dbce499",
+  7: "c39a5283-9f01-4f69-ad72-5c08039ea9cb",
+  9: "b1f6259e-478e-47ff-9410-3c30df8495d6",
+  10: "c345991d-d605-4009-81aa-2a6606000e31",
+  11: "727d398f-4326-4e08-b3aa-055db5b4d3de",
+  12: "f7272318-0b08-46f5-b89e-284b3e8a7234",
+  13: "7ccabaf6-d01a-4163-a613-862f2c4f1446",
+  14: "92d66793-7198-45de-bfb6-84915256d855",
+  15: "f8a68a49-f7c3-417d-baed-1ff7c7b862de",
+  16: "2f365ad5-9a65-410e-b750-947acc66d21e",
+  17: "8eed72cc-3c4a-41cf-8e98-44a6b7f8f8d3",
+  18: "32a38a47-e2f8-4c6d-8869-c9773e6ce749",
+  19: "9a969820-2c25-4cf9-a461-ed84696cdf19",
+  20: "ddf5fd68-acd7-47ae-8632-22aa3b6a4ba8",
+  21: "cd1967ec-90ec-4aa6-9476-809ba8fcf2b2",
+  22: "921fe2fd-2b3b-42c0-8f80-67239d866a2e",
+  23: "64104df1-6cac-4d26-9935-97c3fd1e582e",
+  24: "65ec2407-38fc-479b-bc94-ac474770b84f",
+  25: "7a03fae2-00b5-4320-a617-4932e8734284",
+  26: "e8fa6ca3-2982-4841-a947-e764a7f406b5",
+  27: "10b2725c-2f6c-4646-929c-400a26c5e6fa",
+  28: "f7643452-fe64-4b05-8f09-c8bea9b2dd60",
+  29: "ffcbf9e8-27a1-4993-a4cd-b99fd0c1ebdb",
+  30: "97babebc-7013-455a-b377-aa3d7a6e79c1",
+  31: "bfad6284-a0aa-4ae1-8469-dc1653121dbb",
+  32: "a3ae7371-39a5-4c0b-a1f2-29a70b372848",
+  33: "87056d92-21b6-4e70-a0d4-a959b6c60599",
+  34: "487dcb63-61e4-49ba-9f44-ce0aab176ab9",
+  35: "ae19dd2f-a945-442b-a18e-d57fa8f5091f",
+  36: "a89be7cf-d4a6-41e8-9e85-2040be26f401",
+  37: "6246ebb7-7e52-4767-974c-5da108c6644f",
+  38: "9d43141c-cba4-4562-bba4-30407312014f",
+  39: "fe34a97c-8f83-4c39-a08e-afc288e14d64",
+  40: "c749b7a9-21dd-41e3-80bc-bf5158177010",
+  41: "998ad7ff-51b8-47ec-b571-85152ba5d2ce",
+  42: "e291d4ea-cd86-4eb2-9f39-20d2b75165ee",
+  43: "0d81bf5b-5d8b-497d-90cd-314cbf9bce4b",
+  44: "b463d937-ca30-40fe-ac95-72e232d06872",
+  45: "2f5b5aa7-7e11-4171-88fc-f2bcef3b5e1d",
+  46: "08bc9ce4-7e46-4383-a500-fd5305bb8f2e",
+  47: "768c3d1a-2952-401a-8e99-9fd1f42f13bc",
+  48: "571d9761-423b-4e7c-820e-a35c1faf1cf3",
+  49: "48fd96f1-8e02-4de0-a511-cc3f11fbfefd",
+  50: "197d29a0-7a57-4eca-afa9-da1c050c5abe",
+  51: "12f24f7f-e650-4fa2-93ff-50e339c56b22",
+  52: "0cde80b0-5085-447b-b65e-c81a713a90f0",
+  53: "04c97b72-504b-47f2-9c6f-fe13d9aea82f",
+  54: "c29f81d8-8c51-4fe7-bb0c-13f099ad3e90",
+  55: "ee6e9e33-4b25-443f-8431-9c6eeeca0dc2",
+  56: "e8896bfa-1052-41f7-ae2e-00255d77cf05",
+  57: "4f2c48ef-b3f9-4422-9feb-011a17ff2afb",
+  58: "3f9272e2-33f1-47db-bb2e-9aa2c7c85a96",
+  59: "72aceacd-23df-4fc2-89fb-0b9595a764ca",
+  60: "328b0ec7-6e50-4ead-aa7f-c8bb92e6f08a",
+  61: "30c7bfa8-63f8-4bfe-b257-e64fa816c8da",
+  62: "d376ee33-6f33-48cf-99bb-2132c3d8183f",
+  63: "a21ee2fc-421e-4839-bfcc-0bf2ba815875",
+  64: "8f08a8df-8b2f-49e1-9130-1e842b90f185"
+};
+const OHNE_DISNEYPLUS = { 8: "Nicht auf Disney+", 65: "Noch nicht auf Disney+, seit November 2026 im Kino" };
 // Kein deutscher Trailer gefunden
 const ENGLISCH = new Set([2, 6, 7, 8, 9, 10, 11, 17, 22, 27, 38]);
 
@@ -270,7 +340,15 @@ for (const [nr, jahr, titel, original, technik, zeilen] of FILME) {
   const kurz = el("ul", "kurz");
   for (const z of zeilen) kurz.append(el("li", "", z));
   const links = el("p", "links");
-  links.append(link("Auf YouTube ansehen", "https://www.youtube.com/watch?v=" + id),
+  if (DISNEYPLUS[nr]) {
+    const film = link("Film auf Disney+", "https://www.disneyplus.com/de-at/browse/entity-" + DISNEYPLUS[nr]);
+    film.className = "knopf";
+    film.setAttribute("aria-label", titel + " auf Disney+ ansehen");
+    links.append(film);
+  } else {
+    links.append(el("span", "schild", OHNE_DISNEYPLUS[nr]));
+  }
+  links.append(link("Trailer auf YouTube", "https://www.youtube.com/watch?v=" + id),
     link("Wikipedia", "https://de.wikipedia.org/w/index.php?search=" + encodeURIComponent(titel + " Film " + jahr)));
   if (ENGLISCH.has(nr)) links.append(el("span", "schild", "Trailer auf Englisch"));
   text.append(meta, el("h3", "", titel), kurz, links);
