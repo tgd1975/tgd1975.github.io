@@ -337,6 +337,15 @@ if (location.hash.startsWith("#pruefen")) {
       onError: e => weiter(e.data)
     } });
   };
+  // Gelöschte Videos liefern statt der Vorschau ein 120 Pixel breites Ersatzbild
+  const tote = el("p");
+  kasten.before(tote);
+  Promise.all(liste.map(id => new Promise(fertig => {
+    const b = new Image();
+    b.onload = () => fertig(b.naturalWidth <= 120 ? id : "");
+    b.onerror = () => fertig(id);
+    b.src = "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg";
+  }))).then(r => { tote.textContent = "Gelöscht: " + (r.filter(Boolean).join(", ") || "keine"); });
   const api = el("script");
   api.src = "https://www.youtube.com/iframe_api";
   document.body.append(api);
