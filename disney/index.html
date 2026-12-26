@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Disney-Zeichentrickfilme, chronologisch</title>
+<meta name="description" content="Alle 65 Langfilme der Walt Disney Animation Studios von 1937 bis 2026 mit Kurzfassung und Trailer">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../eule.svg" type="image/svg+xml">
+<style>
+  :root {
+    --grund: #ffffff;
+    --rand: #dcdcd6;
+    --text: #1d1d1b;
+    --leise: #5c5c57;
+    --link: #b80000;
+    --schild: #ecece6;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0;
+    background: var(--grund);
+    color: var(--text);
+    font: 1.0625rem/1.55 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  }
+  a { color: var(--link); }
+  :focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+  .seite { flex: 1 0 auto; width: 100%; max-width: 60rem; margin: 0 auto; padding: 1.25rem 1.25rem 2.5rem; }
+  .zurueck { margin: 0 0 1.25rem; font-size: 0.9rem; }
+  h1 { margin: 0 0 0.4rem; font-size: 2.25rem; line-height: 1.15; letter-spacing: -0.01em; text-wrap: balance; }
+  .unterzeile { max-width: 42rem; margin: 0 0 1.25rem; color: var(--leise); }
+
+  .leiste-oben {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    align-items: center;
+    padding: 0.7rem 0;
+    background: var(--grund);
+    border-bottom: 1px solid var(--rand);
+  }
+  #suche { flex: 1 1 14rem; min-width: 0; padding: 0.45rem 0.7rem; font: inherit; font-size: 1rem; color: inherit; background: var(--grund); border: 1px solid var(--rand); border-radius: 0.4rem; }
+  .technik { display: flex; gap: 0.35rem; }
+  .technik button { padding: 0.45rem 0.7rem; font: inherit; font-size: 0.9rem; color: var(--text); background: var(--schild); border: 0; border-radius: 0.4rem; cursor: pointer; }
+  .technik button[aria-pressed="true"] { color: #fff; background: var(--text); }
+  .jahrzehnte { display: flex; flex: 1 1 100%; gap: 0.9rem; overflow-x: auto; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+  #treffer { margin-left: auto; color: var(--leise); white-space: nowrap; }
+
+  section { scroll-margin-top: 7.5rem; }
+  h2 { margin: 2rem 0 0.4rem; font-size: 1.35rem; }
+  .filme { margin: 0; padding: 0; list-style: none; }
+  .film { display: grid; grid-template-columns: 20rem minmax(0, 1fr); gap: 1.4rem; align-items: start; padding: 1.2rem 0; border-top: 1px solid var(--rand); }
+  .bild { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; overflow: hidden; background: #1d1d1b; border: 0; border-radius: 0.5rem; cursor: pointer; }
+  .bild img, .bild iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+  .bild::after { content: ""; position: absolute; left: 50%; top: 50%; width: 3.4rem; height: 2.4rem; transform: translate(-50%, -50%); border-radius: 0.5rem;
+    background: rgba(29, 29, 27, 0.82) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 1l7 4-7 4z' fill='%23fff'/%3E%3C/svg%3E") center / 1.1rem no-repeat; }
+  .bild:hover::after { background-color: var(--link); }
+  .bild.laeuft { cursor: default; }
+  .bild.laeuft::after { content: none; }
+  h3 { margin: 0.1rem 0 0.4rem; font-size: 1.2rem; line-height: 1.3; }
+  .meta { margin: 0; color: var(--leise); font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+  .meta b { color: var(--text); }
+  .kurz { margin: 0 0 0.6rem; padding: 0; list-style: none; font-size: 0.97rem; }
+  .links { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; margin: 0; font-size: 0.85rem; }
+  .schild { padding: 0.05rem 0.45rem; color: var(--leise); background: var(--schild); border-radius: 0.3rem; }
+  .hinweise { margin-top: 2.5rem; color: var(--leise); font-size: 0.9rem; }
+  .hinweise p { max-width: 46rem; margin: 0 0 0.6rem; }
+  @media (max-width: 44rem) {
+    h1 { font-size: 1.8rem; }
+    .film { grid-template-columns: minmax(0, 1fr); gap: 0.7rem; }
+  }
+
+  /* Die Eule unten, gleich wie auf der Übersicht */
+  .unten { --leiste: 7.5rem; overflow: hidden; padding-bottom: calc(var(--leiste) / 12); }
+  .unten .spalte { max-width: 60rem; margin: 0 auto; padding: 0 1.25rem; }
+  .leiste { display: block; width: 100%; height: var(--leiste); overflow: visible; }
+  @media (max-width: 30rem) { .unten { --leiste: 5rem; } }
+</style>
+</head>
+<body>
+<div class="seite">
+  <p class="zurueck"><a href="../">Alle Projekte</a></p>
+  <header>
+    <h1>Disney-Zeichentrickfilme, chronologisch</h1>
+    <p class="unterzeile">Alle 65 Langfilme der Walt Disney Animation Studios von 1937 bis 2026, jeweils mit drei Zeilen Inhalt und Trailer. Ein Klick auf das Bild startet den Trailer.</p>
+  </header>
+
+  <div class="leiste-oben">
+    <input id="suche" type="search" placeholder="Titel oder Jahr suchen" aria-label="Titel oder Jahr suchen" autocomplete="off">
+    <div class="technik" role="group" aria-label="Nach Technik filtern">
+      <button type="button" data-t="" aria-pressed="true">Alle</button>
+      <button type="button" data-t="z" aria-pressed="false">Gezeichnet</button>
+      <button type="button" data-t="c" aria-pressed="false">Computer</button>
+    </div>
+    <nav class="jahrzehnte" aria-label="Jahrzehnte"><span id="treffer" aria-live="polite"></span></nav>
+  </div>
+
+  <main id="liste"><noscript><p>Die Filmliste braucht JavaScript.</p></noscript></main>
+  <p id="leer" hidden>Kein Film passt dazu. Suchbegriff kürzen oder auf „Alle“ stellen.</p>
+
+  <div class="hinweise">
+    <p>Gezählt sind die Langfilme des Studios in seiner eigenen Reihenfolge, ohne Pixar, andere Disney-Trickstudios, Fortsetzungen fürs Heimkino und Realfilme mit Trickanteil. Das Jahr ist das der Uraufführung.</p>
+    <p>Bilder und Trailer kommen direkt von YouTube und gehören den jeweiligen Rechteinhabern. Schon die Vorschaubilder werden von Google-Servern geladen, der Player erst nach dem Klick. Bei älteren Filmen stammt der Trailer meist aus einer späteren Kino-, DVD- oder Fernsehauswertung. Private Seite ohne Verbindung zu Disney.</p>
+  </div>
+</div>
+
+<footer class="unten">
+  <div class="spalte">
+    <svg class="leiste" xmlns="http://www.w3.org/2000/svg" viewBox="0 -2 369 147" preserveAspectRatio="xMaxYMax meet" role="img" aria-label="Eule">
+      <title>Eule</title>
+      <g stroke="#000" stroke-width="2.05" stroke-miterlimit="10">
+        <path fill="#f00" d="M-5000,143.50L-5000,77.50L29.58,77.50C35.77,66.98 39.83,61.30 47.28,51.74C29.28,33.79 22.36,23.95 11.62,0.85C19.22,5.44 29.80,12.38 37.74,15.70C54.86,22.87 74.09,23.15 91.50,16.81C98.66,14.21 104.99,10.81 112.73,8.29C127.13,3.58 143.37,0.96 158.50,0.96C173.63,0.96 189.87,3.58 204.27,8.29C212.01,10.81 218.34,14.21 225.50,16.81C242.91,23.15 262.14,22.87 279.26,15.70C287.20,12.38 297.78,5.44 305.38,0.85C294.64,23.95 287.72,33.79 269.72,51.74C277.17,61.30 281.23,66.98 287.42,77.50L5000,77.50L5000,143.50Z"/>
+        <g fill="#fff"><circle cx="103.5" cy="77.38" r="48.65"/><circle cx="103.5" cy="77.38" r="43.78"/><circle cx="213.5" cy="77.38" r="48.65"/><circle cx="213.5" cy="77.38" r="43.78"/></g>
+      </g>
+    </svg>
+  </div>
+</footer>
+
+<script>
+// [Nummer, Jahr, deutscher Titel, Originaltitel, Technik (z = gezeichnet, c = Computer), drei Zeilen Inhalt]
+const FILME = [
+[1,1937,"Schneewittchen und die sieben Zwerge","Snow White and the Seven Dwarfs","z",["Die eitle Königin will ihre Stieftochter Schneewittchen töten lassen.","Das Mädchen flieht in den Wald und findet Zuflucht bei sieben Zwergen.","Ein vergifteter Apfel und ein Kuss entscheiden über ihr Schicksal."]],
+[2,1940,"Pinocchio","Pinocchio","z",["Eine Fee erweckt die Holzpuppe des Schnitzers Geppetto zum Leben.","Pinocchio soll sich als mutig, ehrlich und selbstlos beweisen.","Verführer, eine Vergnügungsinsel und ein Wal stellen ihn auf die Probe."]],
+[3,1940,"Fantasia","Fantasia","z",["Acht klassische Musikstücke werden in Bilder übersetzt, ohne Dialog.","Leopold Stokowski dirigiert Bach, Tschaikowski, Strawinsky und andere.","Am bekanntesten ist Micky als Zauberlehrling mit den Besen."]],
+[4,1941,"Dumbo","Dumbo","z",["Der Zirkuselefant Dumbo wird wegen seiner riesigen Ohren verspottet.","Seine Mutter wird eingesperrt, nur die Maus Timotheus hält zu ihm.","Dann zeigt sich, dass er mit diesen Ohren fliegen kann."]],
+[5,1942,"Bambi","Bambi","z",["Das Kitz Bambi wächst mit Klopfer und Blume im Wald auf.","Jäger töten seine Mutter, sein Vater nimmt sich seiner an.","Als junger Hirsch muss er Rivalen und einen Waldbrand bestehen."]],
+[6,1942,"Saludos Amigos","Saludos Amigos","z",["Vier Episoden über eine Südamerikareise der Disney-Zeichner.","Donald besucht den Titicacasee, Goofy versucht sich als Gaucho.","In Rio lernt Donald den Papagei José Carioca kennen."]],
+[7,1944,"Drei Caballeros","The Three Caballeros","z",["Donald bekommt zum Geburtstag Geschenke aus Lateinamerika.","José Carioca und der Hahn Panchito führen ihn durch Brasilien und Mexiko.","Trickfiguren und reale Darsteller teilen sich das Bild."]],
+[8,1946,"Make Mine Music","Make Mine Music","z",["Zehn Musiknummern von Jazz bis Oper, ohne Rahmenhandlung.","Darunter „Peter und der Wolf“ und ein Wal, der an der Met singen will.","Benny Goodman, Dinah Shore und die Andrews Sisters wirken mit."]],
+[9,1947,"Fröhlich, Frei, Spaß dabei","Fun and Fancy Free","z",["Zwei Geschichten, verbunden durch Jiminy Grille.","Der Zirkusbär Bongo flieht in die Wildnis und verliebt sich.","Micky, Donald und Goofy klettern die Bohnenranke zum Riesen hinauf."]],
+[10,1948,"Musik, Tanz und Rhythmus","Melody Time","z",["Sieben Episoden zu populärer Musik und amerikanischen Volkssagen.","Mit Johnny Appleseed, dem Schlepper Little Toot und Pecos Bill.","Donald und José Carioca tanzen noch einmal Samba."]],
+[11,1949,"Die Abenteuer von Ichabod und Taddäus Kröte","The Adventures of Ichabod and Mr. Toad","z",["Zwei Literaturverfilmungen in einem Film.","Der Kröterich Taddäus ruiniert sich mit seiner Leidenschaft für Automobile.","Schulmeister Ichabod Crane begegnet in Sleepy Hollow dem kopflosen Reiter."]],
+[12,1950,"Cinderella","Cinderella","z",["Cinderella schuftet als Magd für Stiefmutter und Stiefschwestern.","Eine gute Fee schickt sie in Kutsche und Ballkleid aufs Schloss.","Um Mitternacht endet der Zauber, zurück bleibt ein gläserner Schuh."]],
+[13,1951,"Alice im Wunderland","Alice in Wonderland","z",["Alice folgt einem weißen Kaninchen in dessen Bau.","Sie trifft die Grinsekatze, den Hutmacher und eine rauchende Raupe.","Vor der Herzkönigin steht schließlich ihr Kopf auf dem Spiel."]],
+[14,1953,"Peter Pan","Peter Pan","z",["Peter Pan holt Wendy und ihre Brüder aus London nach Nimmerland.","Dort leben die verlorenen Jungs, Meerjungfrauen und die Fee Tinkerbell.","Käpt’n Hook sinnt auf Rache, verfolgt von einem tickenden Krokodil."]],
+[15,1955,"Susi und Strolch","Lady and the Tramp","z",["Die Cockerspaniel-Hündin Susi lebt behütet in gutem Hause.","Als ein Baby kommt, gerät sie auf die Straße und an den Streuner Strolch.","Ein Teller Spaghetti bringt die beiden zusammen."]],
+[16,1959,"Dornröschen","Sleeping Beauty","z",["Die böse Fee Malefiz verflucht Prinzessin Aurora bei der Taufe.","Drei gute Feen ziehen das Kind unerkannt im Wald auf.","Am 16. Geburtstag erfüllt sich der Fluch, Prinz Philipp muss einen Drachen besiegen."]],
+[17,1961,"101 Dalmatiner","One Hundred and One Dalmatians","z",["Die Dalmatiner Pongo und Perdita bekommen fünfzehn Welpen.","Cruella De Vil lässt sie stehlen, sie will einen Mantel aus ihrem Fell.","Die Eltern befreien am Ende 99 Welpen und fliehen durch den Winter."]],
+[18,1963,"Die Hexe und der Zauberer","The Sword in the Stone","z",["Der Küchenjunge Floh wird Schüler des Zauberers Merlin.","Merlin verwandelt ihn in Fisch, Eichhörnchen und Vogel.","In London zieht Floh das Schwert aus dem Stein und wird König Artus."]],
+[19,1967,"Das Dschungelbuch","The Jungle Book","z",["Das Menschenkind Mogli wächst bei Wölfen im indischen Dschungel auf.","Wegen des Tigers Shir Khan soll Baghira ihn ins Menschendorf bringen.","Mogli bleibt lieber beim Bären Balu, bis es ernst wird."]],
+[20,1970,"Aristocats","The Aristocats","z",["Die Katzendame Duchesse und ihre drei Kinder sollen ein Vermögen erben.","Butler Edgar setzt sie deshalb weit vor Paris aus.","Der Straßenkater Thomas O’Malley bringt sie zurück."]],
+[21,1973,"Robin Hood","Robin Hood","z",["Die Sage aus dem Sherwood Forest, besetzt mit Tieren.","Fuchs Robin und Bär Little John bestehlen den Löwen Prinz John.","Ein Bogenturnier soll Robin in die Falle locken."]],
+[22,1977,"Die vielen Abenteuer von Winnie Puuh","The Many Adventures of Winnie the Pooh","z",["Drei frühere Kurzfilme über den Bären aus dem Hundertmorgenwald.","Puuh jagt Honig, übersteht einen Sturm und lernt Tigger kennen.","Am Ende muss Christopher Robin in die Schule."]],
+[23,1977,"Bernard und Bianca – Die Mäusepolizei","The Rescuers","z",["Die Mäuse Bernard und Bianca arbeiten für eine Rettungsgesellschaft.","Sie suchen das Waisenmädchen Penny, das im Sumpf gefangen gehalten wird.","Madame Medusa zwingt Penny, einen Diamanten aus einer Höhle zu holen."]],
+[24,1981,"Cap und Capper","The Fox and the Hound","z",["Der Fuchswelpe Cap und der Jagdhundwelpe Capper werden Freunde.","Erwachsen stehen sie sich als Beute und Jäger gegenüber.","Ein Bärenangriff zwingt beide, sich zu entscheiden."]],
+[25,1985,"Taran und der Zauberkessel","The Black Cauldron","z",["Der Hilfsschweinehirt Taran träumt davon, ein Held zu sein.","Der Gehörnte König sucht den Schwarzen Kessel, um ein Totenheer zu erwecken.","Taran muss das hellsehende Schwein Hen Wen vor ihm schützen."]],
+[26,1986,"Basil, der große Mäusedetektiv","The Great Mouse Detective","z",["Im viktorianischen London wird ein Spielzeugmacher entführt.","Seine Tochter Olivia bittet den Mäusedetektiv Basil um Hilfe.","Die Spur führt zu Professor Rattenzahn und ins Uhrwerk von Big Ben."]],
+[27,1988,"Oliver & Co.","Oliver & Company","z",["„Oliver Twist“, verlegt ins New York der Achtzigerjahre.","Der Kater Oliver schließt sich einer Bande von Straßenhunden an.","Als ein Mädchen ihn aufnimmt, gerät es ins Visier des Kredithais Sykes."]],
+[28,1989,"Arielle, die Meerjungfrau","The Little Mermaid","z",["Die Meerjungfrau Arielle verliebt sich in den Menschenprinzen Erik.","Bei der Meerhexe Ursula tauscht sie ihre Stimme gegen Beine.","Drei Tage bleiben ihr, um den Kuss der wahren Liebe zu bekommen."]],
+[29,1990,"Bernard und Bianca im Känguruland","The Rescuers Down Under","z",["Im australischen Outback entführt ein Wilderer den Jungen Cody.","Er will von ihm das Nest eines seltenen Goldadlers erfahren.","Bernard und Bianca reisen an und nehmen die Verfolgung auf."]],
+[30,1991,"Die Schöne und das Biest","Beauty and the Beast","z",["Belle begibt sich anstelle ihres Vaters in die Gefangenschaft des Biests.","Auf dem Schloss liegt ein Fluch, das Personal ist zu Hausrat geworden.","Nur Liebe kann ihn lösen, bevor das letzte Rosenblatt fällt."]],
+[31,1992,"Aladdin","Aladdin","z",["Der Straßenjunge Aladdin findet eine Wunderlampe samt Dschinni.","Als Prinz verkleidet wirbt er um Prinzessin Jasmin.","Der Großwesir Dschafar will die Lampe für sich."]],
+[32,1994,"Der König der Löwen","The Lion King","z",["Der Löwenprinz Simba soll einmal seinem Vater Mufasa nachfolgen.","Sein Onkel Scar tötet den König und treibt Simba ins Exil.","Jahre später kehrt Simba zurück und fordert sein Erbe."]],
+[33,1995,"Pocahontas","Pocahontas","z",["1607 landen englische Siedler an der Küste Virginias.","Die Häuptlingstochter Pocahontas begegnet dem Kapitän John Smith.","Beide versuchen, einen Krieg zwischen ihren Völkern zu verhindern."]],
+[34,1996,"Der Glöckner von Notre Dame","The Hunchback of Notre Dame","z",["Quasimodo lebt versteckt im Glockenturm von Notre-Dame.","Beim Narrenfest lernt er die Tänzerin Esmeralda kennen.","Richter Frollo macht Jagd auf sie und lässt Paris brennen."]],
+[35,1997,"Hercules","Hercules","z",["Hades lässt den Göttersohn Hercules entführen und sterblich machen.","Um auf den Olymp zurückzukehren, muss er ein wahrer Held werden.","Der Satyr Phil trainiert ihn, Meg bringt ihn durcheinander."]],
+[36,1998,"Mulan","Mulan","z",["Mulan zieht als Mann verkleidet anstelle ihres gebrechlichen Vaters in den Krieg.","Der kleine Drache Mushu soll auf sie aufpassen.","Im Kampf gegen die Hunnen rettet sie den Kaiser von China."]],
+[37,1999,"Tarzan","Tarzan","z",["Nach dem Tod seiner Eltern wächst Tarzan unter Gorillas auf.","Eine Expedition bringt Jane und damit die ersten Menschen in sein Leben.","Er muss wählen, wohin er gehört, und seine Familie vor Jägern schützen."]],
+[38,1999,"Fantasia 2000","Fantasia 2000","z",["Sieben neue Musikepisoden und noch einmal der Zauberlehrling.","Buckelwale fliegen zu Respighi, New York erwacht zu Gershwin.","Donald hilft als Assistent Noahs auf der Arche."]],
+[39,2000,"Dinosaurier","Dinosaur","c",["Der Iguanodon Aladar wächst bei Lemuren auf einer Insel auf.","Ein Meteoriteneinschlag zerstört ihre Heimat.","Mit einer Dinosaurierherde suchen sie den Weg zu den Nistgründen."]],
+[40,2000,"Ein Königreich für ein Lama","The Emperor’s New Groove","z",["Der selbstverliebte Inka-Herrscher Kuzco wird in ein Lama verwandelt.","Dahinter steckt seine entlassene Beraterin Yzma.","Ausgerechnet der Bauer Pacha, dessen Dorf er abreißen wollte, hilft ihm."]],
+[41,2001,"Atlantis – Das Geheimnis der verlorenen Stadt","Atlantis: The Lost Empire","z",["1914 bricht der Sprachforscher Milo Thatch mit einem U-Boot auf.","Die Expedition findet das versunkene Atlantis und Prinzessin Kida.","Ein Teil der Mannschaft will die Energiequelle der Stadt rauben."]],
+[42,2002,"Lilo & Stitch","Lilo & Stitch","z",["Ein außerirdisches Genexperiment stürzt auf Hawaii ab.","Die kleine Lilo hält es für einen Hund und nennt es Stitch.","Bei ihr und ihrer Schwester Nani lernt es, was Familie heißt."]],
+[43,2002,"Der Schatzplanet","Treasure Planet","z",["„Die Schatzinsel“ als Weltraumabenteuer.","Jim Hawkins heuert mit einer Schatzkarte auf einem Sternensegler an.","Der Schiffskoch, der Cyborg John Silver, plant eine Meuterei."]],
+[44,2003,"Bärenbrüder","Brother Bear","z",["Der junge Jäger Kenai tötet aus Rache einen Bären.","Die Geister verwandeln ihn daraufhin selbst in einen Bären.","Unterwegs mit dem Bärenjungen Koda lernt er die andere Seite kennen."]],
+[45,2004,"Die Kühe sind los","Home on the Range","z",["Einer kleinen Farm im Wilden Westen droht die Versteigerung.","Drei Kühe wollen das Kopfgeld auf einen Viehdieb kassieren.","Der jodelt seine Beute in Trance."]],
+[46,2005,"Himmel und Huhn","Chicken Little","c",["Ein Küken löst Panik aus, weil ihm angeblich der Himmel auf den Kopf fällt.","Seitdem gilt es in der Stadt als Witzfigur.","Dann fällt wieder etwas vom Himmel, diesmal sind es Außerirdische."]],
+[47,2007,"Triff die Robinsons","Meet the Robinsons","c",["Der Waisenjunge Lewis ist ein glückloser Erfinder.","Ein Junge aus der Zukunft nimmt ihn in einer Zeitmaschine mit.","Dort trifft er eine exzentrische Familie und einen Mann mit Melone."]],
+[48,2008,"Bolt – Ein Hund für alle Fälle","Bolt","c",["Der Hund Bolt ist Serienstar und hält seine Superkräfte für echt.","Versehentlich landet er in New York, weit weg vom Studio.","Mit einer Katze und einem Hamster schlägt er sich nach Hollywood durch."]],
+[49,2009,"Küss den Frosch","The Princess and the Frog","z",["New Orleans in den 1920ern: Die Kellnerin Tiana spart auf ein eigenes Restaurant.","Sie küsst einen verzauberten Prinzen und wird selbst zum Frosch.","Im Sumpf suchen beide nach einem Weg zurück."]],
+[50,2010,"Rapunzel – Neu verföhnt","Tangled","c",["Rapunzel lebt seit ihrer Kindheit eingesperrt in einem Turm.","Der Dieb Flynn Rider versteckt sich dort und wird ihr Begleiter.","Sie will die Lichter sehen, die jedes Jahr an ihrem Geburtstag aufsteigen."]],
+[51,2011,"Winnie Puuh","Winnie the Pooh","z",["I-Aah hat seinen Schwanz verloren, ein Wettbewerb soll Ersatz bringen.","Die Freunde glauben, ein Ungeheuer habe Christopher Robin entführt.","Puuh will eigentlich nur Honig."]],
+[52,2012,"Ralph reichts","Wreck-It Ralph","c",["Ralph ist seit 30 Jahren der Bösewicht eines Spielautomaten.","Er will endlich eine Medaille und wandert in andere Spiele ab.","Im Rennspiel Sugar Rush trifft er die Außenseiterin Vanellope."]],
+[53,2013,"Die Eiskönigin – Völlig unverfroren","Frozen","c",["Elsa kann Eis und Schnee erschaffen und hält das geheim.","Bei ihrer Krönung verliert sie die Kontrolle und flieht in die Berge.","Ihre Schwester Anna zieht los, um sie und den Sommer zurückzuholen."]],
+[54,2014,"Baymax – Riesiges Robowabohu","Big Hero 6","c",["Das Robotik-Talent Hiro verliert seinen Bruder bei einem Brand.","Zurück bleibt dessen Erfindung, der aufblasbare Pflegeroboter Baymax.","Mit Freunden bildet Hiro ein Heldenteam und sucht den Schuldigen."]],
+[55,2016,"Zoomania","Zootopia","c",["Judy Hopps wird die erste Hasenpolizistin der Tierstadt Zoomania.","Für einen Vermisstenfall spannt sie den Fuchs und Trickbetrüger Nick ein.","Die Spur führt zu einer Verschwörung gegen die Raubtiere."]],
+[56,2016,"Vaiana","Moana","c",["Die Häuptlingstochter Vaiana segelt gegen den Willen ihres Vaters aufs Meer.","Sie soll das Herz der Göttin Te Fiti zurückbringen.","Dafür braucht sie den Halbgott Maui, der es einst gestohlen hat."]],
+[57,2018,"Chaos im Netz","Ralph Breaks the Internet","c",["Das Lenkrad von Vanellopes Spielautomat geht kaputt.","Ralph und sie suchen im Internet nach dem Ersatzteil.","Vanellope gefällt es dort, die Freundschaft gerät unter Druck."]],
+[58,2019,"Die Eiskönigin II","Frozen II","c",["Elsa hört eine Stimme, die sie nach Norden ruft.","Mit Anna, Kristoff, Olaf und Sven reist sie in einen verwunschenen Wald.","Dort liegt die Antwort auf die Herkunft ihrer Kräfte."]],
+[59,2021,"Raya und der letzte Drache","Raya and the Last Dragon","c",["Das Reich Kumandra ist zerfallen, Schattenwesen versteinern die Menschen.","Die Kriegerin Raya sucht Sisu, den letzten Drachen.","Gemeinsam sammeln sie die Teile eines zerbrochenen Drachenjuwels."]],
+[60,2021,"Encanto","Encanto","c",["Die Madrigals leben in einem magischen Haus in den Bergen Kolumbiens.","Jedes Familienmitglied hat eine Gabe, nur Mirabel nicht.","Als die Magie schwindet, geht ausgerechnet sie der Ursache nach."]],
+[61,2022,"Strange World","Strange World","c",["Die Farmerfamilie Clade lebt von einer Pflanze, die Energie liefert.","Als diese erkrankt, steigt eine Expedition in eine unbekannte Unterwelt.","Drei Generationen müssen sich dabei zusammenraufen."]],
+[62,2023,"Wish","Wish","c",["Im Königreich Rosas verwahrt König Magnifico die Wünsche seiner Untertanen.","Die 17-jährige Asha erkennt, dass er die meisten nie erfüllen will.","Ihr eigener Wunsch holt einen Stern vom Himmel."]],
+[63,2024,"Vaiana 2","Moana 2","c",["Drei Jahre später empfängt Vaiana einen Ruf ihrer Vorfahren.","Mit eigener Crew und Maui segelt sie in ferne Gewässer.","Sie soll eine versunkene Insel finden und einen Fluch brechen."]],
+[64,2025,"Zoomania 2","Zootopia 2","c",["Judy und Nick sind jetzt offiziell Partner bei der Polizei.","Eine Schlange taucht in der Stadt auf und stellt alles auf den Kopf.","Die Ermittlung führt sie verdeckt in unbekannte Viertel."]],
+[65,2026,"Wie verhext","Hexed","c",["Die Teenagerin Billie setzt versehentlich verborgene Kräfte frei.","Aus der Vorstadt gerät sie in das magische Reich Hex.","Dort stößt sie auch auf Geheimnisse ihrer eigenen Familie."]]
+];
+
+// Nummer: YouTube-ID
+const TRAILER = {
+  1: "D9s2Pmk4qHs", 2: "jTg3L0S_Zuc", 3: "W_Nm2vLG_CM", 4: "Cu0XIpE-fTA", 5: "f18teMt-Y3k",
+  6: "tlwbFB7Ietk", 7: "5p3W6ZA6wSM", 8: "ElnqVbngjy0", 9: "-q4CvXRWc4s", 10: "cfV6xvPKbhw",
+  11: "xTtRqRXB_Ag", 12: "pbTfHwwRMVo", 13: "bSNgnXyiucA", 14: "Zryz0fQoI3I", 15: "ht5v0IGwtP8",
+  16: "_QdVa5HxOSw", 17: "rKCEyXoPNEU", 18: "dW--iIqlaYs", 19: "IOVMfecX6Xk", 20: "-FQPKiuws0A",
+  21: "uVBJbdp4q-s", 22: "9Ym1ht54Zec", 23: "YnQ1PPFOhG4", 24: "zn0OO5HAapY", 25: "Fz9uQZ070mU",
+  26: "0VFy8vUfOfE", 27: "BBSGqE2yJ-I", 28: "IluYvyduJts", 29: "0Nb_Pg6yKRg", 30: "pftrokoACnk",
+  31: "pyTLyWyJ34o", 32: "KJjqKPefJDg", 33: "uAtaV5v_FeY", 34: "eQaapijUReo", 35: "O9gUv6dbvq8",
+  36: "_r6dt0PWy7E", 37: "gCGWWm9icN8", 38: "9sNtKugmzsg", 39: "ahbuoDvNfUU", 40: "rNjj_EeFyiY",
+  41: "LMDFcv3UxYQ", 42: "F0OQilH1B0g", 43: "DGuF7jjJ8Qs", 44: "uQCFkSzeMOY", 45: "5AdjBtxX2BU",
+  46: "_mpQrAZRFtI", 47: "ucu4N6R6Qgc", 48: "4QEq_2t6-RU", 49: "i2sfvJEbdRM", 50: "RB-mzrCSPLY",
+  51: "16jgmlfp2dQ", 52: "8Zaxu7Smbe0", 53: "ddWbQLYjU3c", 54: "x0VWt5gINLs", 55: "GIshH9EXIUA",
+  56: "X-PjTz0BG44", 57: "qNXVobSBfm4", 58: "KabGr2rn4U0", 59: "c3ELtMPcmQw", 60: "sQcdkDYlyHE",
+  61: "O4wYYr7huD0", 62: "kMtv4jItPOw", 63: "rrphPUMHm7I", 64: "LS1ab3AmPs4", 65: "YrnG3rPGVNw"
+};
+// Kein deutscher Trailer gefunden
+const ENGLISCH = new Set([6, 7, 8, 9, 10, 11, 17, 22, 27, 38]);
+
+const el = (tag, klasse, text) => {
+  const n = document.createElement(tag);
+  if (klasse) n.className = klasse;
+  if (text != null) n.textContent = text;
+  return n;
+};
+const link = (text, href) => {
+  const a = el("a", "", text);
+  a.href = href;
+  return a;
+};
+const $ = id => document.getElementById(id);
+const nav = document.querySelector(".jahrzehnte");
+const gruppen = new Map();
+
+function abspielen(bild, id, titel) {
+  const f = el("iframe");
+  f.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0&hl=de";
+  f.title = "Trailer: " + titel;
+  f.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
+  f.referrerPolicy = "strict-origin-when-cross-origin"; // ohne Referrer verweigert YouTube die Wiedergabe
+  f.allowFullscreen = true;
+  const halter = el("div", "bild laeuft");
+  halter.append(f);
+  bild.replaceWith(halter);
+}
+
+for (const [nr, jahr, titel, original, technik, zeilen] of FILME) {
+  const jz = Math.floor(jahr / 10) * 10;
+  if (!gruppen.has(jz)) {
+    const abschnitt = el("section");
+    abschnitt.id = "j" + jz;
+    const ul = el("ul", "filme");
+    abschnitt.append(el("h2", "", jz + "er"), ul);
+    $("liste").append(abschnitt);
+    const a = link(jz + "er", "#j" + jz);
+    nav.insertBefore(a, $("treffer"));
+    gruppen.set(jz, { abschnitt, ul, a, filme: [] });
+  }
+  const id = TRAILER[nr];
+  const li = el("li", "film");
+  const bild = el("button", "bild");
+  bild.type = "button";
+  bild.setAttribute("aria-label", "Trailer abspielen: " + titel);
+  const img = el("img");
+  img.loading = "lazy";
+  img.alt = "";
+  img.src = "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg";
+  bild.append(img);
+  bild.addEventListener("click", () => abspielen(bild, id, titel));
+
+  const text = el("div");
+  const meta = el("p", "meta");
+  meta.append(el("b", "", jahr), " · Nr. " + nr + (original !== titel ? " · " + original : ""));
+  const kurz = el("ul", "kurz");
+  for (const z of zeilen) kurz.append(el("li", "", z));
+  const links = el("p", "links");
+  links.append(link("Auf YouTube ansehen", "https://www.youtube.com/watch?v=" + id),
+    link("Wikipedia", "https://de.wikipedia.org/w/index.php?search=" + encodeURIComponent(titel + " Film " + jahr)));
+  if (ENGLISCH.has(nr)) links.append(el("span", "schild", "Trailer auf Englisch"));
+  text.append(meta, el("h3", "", titel), kurz, links);
+  li.append(bild, text);
+  const g = gruppen.get(jz);
+  g.ul.append(li);
+  g.filme.push({ li, technik, text: [titel, original, jahr].join(" ").toLowerCase() });
+}
+
+let technikWahl = "";
+function filtern() {
+  const s = $("suche").value.trim().toLowerCase();
+  let summe = 0;
+  for (const g of gruppen.values()) {
+    let n = 0;
+    for (const f of g.filme) {
+      const passt = (!technikWahl || f.technik === technikWahl) && f.text.includes(s);
+      f.li.hidden = !passt;
+      n += passt;
+    }
+    g.abschnitt.hidden = g.a.hidden = !n;
+    summe += n;
+  }
+  $("treffer").textContent = summe === 1 ? "1 Film" : summe + " Filme";
+  $("leer").hidden = summe > 0;
+}
+$("suche").addEventListener("input", filtern);
+const knoepfe = document.querySelectorAll(".technik button");
+for (const k of knoepfe) k.addEventListener("click", () => {
+  technikWahl = k.dataset.t;
+  for (const x of knoepfe) x.setAttribute("aria-pressed", String(x === k));
+  filtern();
+});
+filtern();
+</script>
+</body>
+</html>

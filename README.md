@@ -8,6 +8,11 @@ ganze Fensterbreite (als SVG direkt in `index.html`); `eule.svg` ist das Symbol 
 Ein neues Projekt mit eigener Seite bekommt in `index.html` ein Kärtchen wie die anderen: Name, ein Satz, Sprache,
 Link zum Quelltext.
 
+## Unterseite `disney/`
+
+Alle Langfilme der Walt Disney Animation Studios mit Kurzfassung und Trailer: https://tgd1975.github.io/disney/. Eine
+einzelne Datei (`disney/index.html`); fällt ein Trailer auf YouTube weg, dort in `TRAILER` die Video-ID tauschen.
+
 ## Neues Projekt aufnehmen
 
 Mit Claude Code in diesem Ordner: „nimm `<repo>` auf“ oder „fehlt was auf der Übersicht?“ – das übernimmt der Skill
