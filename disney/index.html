@@ -305,6 +305,42 @@ for (const k of knoepfe) k.addEventListener("click", () => {
   filtern();
 });
 filtern();
+
+// Wartung: /disney/#pruefen spielt alle Trailer stumm an und listet die, die sich nicht einbetten lassen.
+// /disney/#pruefen:ID,ID prüft einzelne Video-IDs, zum Beispiel vor einem Tausch.
+if (location.hash.startsWith("#pruefen")) {
+  const ids = location.hash.slice(9).split(",").filter(Boolean);
+  const liste = ids.length ? ids : Object.values(TRAILER);
+  const aus = $("leer");
+  const kaputt = [];
+  let i = 0, uhr, spieler;
+  aus.hidden = false;
+  $("liste").before(aus);
+  const kasten = el("div");
+  aus.after(kasten);
+  const weiter = grund => {
+    clearTimeout(uhr);
+    if (grund) kaputt.push(liste[i] + " (" + grund + ")");
+    i++;
+    aus.textContent = (i < liste.length ? "Prüfung läuft: " : "Prüfung fertig: ") + i + " von " + liste.length +
+      ", nicht abspielbar: " + (kaputt.join(", ") || "keine");
+    if (i < liste.length) laden();
+  };
+  const laden = () => {
+    uhr = setTimeout(() => weiter("Zeit"), 12000);
+    spieler.loadVideoById(liste[i]);
+  };
+  window.onYouTubeIframeAPIReady = () => {
+    spieler = new YT.Player(kasten, { events: {
+      onReady: () => { spieler.mute(); laden(); },
+      onStateChange: e => { if (e.data === 1 && spieler.getVideoData().video_id === liste[i]) weiter(); },
+      onError: e => weiter(e.data)
+    } });
+  };
+  const api = el("script");
+  api.src = "https://www.youtube.com/iframe_api";
+  document.body.append(api);
+}
 </script>
 </body>
 </html>
